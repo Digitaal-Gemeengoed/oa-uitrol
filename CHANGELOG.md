@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.41.0 — 2026-12-01
+
+- Pagina **Office-programma's**, kaart **Verkenner (Nemo, Linux)**: het paneel staat nu in Nemo zelf (knop **Paneel**, Ctrl+Alt+A), met de terugval naar het eigen venster; de tabel *Wat werkt waar* aangepast.
+- Werkplaats: oa-adapters 0.26.0.
+- Ontwerp `docs/ontwerp/verkenner.md`: het paneel in Nemo (opbouw, selectie volgen, afweging).
+
 ## 0.40.0 — 2026-12-01
 
 - Pagina **Office-programma's**: kaart **Verkenner (Nemo, Linux)** met download, versie en installatiestappen, en een regel in de tabel *Wat werkt waar*.

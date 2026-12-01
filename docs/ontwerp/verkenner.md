@@ -23,7 +23,7 @@ Nemo (6.x) heeft een Python-uitbreiding (`nemo-python`). Een eigen zijbalk zoals
 | Pictogrammen en kolommen | `InfoProvider`, `ColumnProvider` | Embleem *in het platform*, *vergrendeld*, *geanonimiseerd*; kolommen Status, Classificatie, Bewaren tot |
 | Balk boven de lijst | `LocationWidgetProvider` | Per map: hoeveel stukken al in het platform staan, en een knop naar de assistent |
 
-Het assistentvenster is een eigen programma (GTK met WebKitGTK, zoals de webweergave in de zijbalk van LibreOffice), los van Nemo, met hetzelfde React-paneel als in de editors. Dat model (een venster met het paneel en een lokale brug naar de bestanden) is later ook de vorm voor Windows, als webapp of klein programma naast de Verkenner.
+Het paneel staat sinds 1 december 2026 in het Nemo-venster zelf (zie *Het paneel in Nemo*); het eigen assistentvenster (GTK met WebKitGTK, zoals de webweergave in de zijbalk van LibreOffice) blijft als terugval, met hetzelfde React-paneel als in de editors. Dat model (een venster met het paneel en een lokale brug naar de bestanden) is later ook de vorm voor Windows, als webapp of klein programma naast de Verkenner.
 
 ## Opbouw (fase A: Nemo, lokale bestanden)
 
@@ -44,6 +44,15 @@ Nemo ──(nemo-python: menu, tabblad, emblemen, kolommen, balk)──┐
 - **Meerdere bestanden:** het venster toont de selectie als lijst; per bestand het gewone paneel, en *Naar het platform (n)* voor de nieuwe bestanden in de selectie, met één objecttype voor allemaal; wat dan nog ontbreekt vul je per stuk aan.
 - **Emblemen en kolommen** komen uit de kenmerken bij het bestand (identificatie, status, classificatie, bewaren tot), die het assistentvenster bijwerkt na elke handeling en op de achtergrond. Nemo leest ze zonder netwerk, dus Nemo blijft snel, ook zonder sessie.
 - **Installeren:** een zip van de server met `installeer.sh` (per gebruiker, zonder root) voor de Nemo-uitbreiding en het programma; ontbrekende pakketten (`nemo-python`, `python3-gi`, `gir1.2-webkit2-4.1`, `poppler-utils`) biedt het script aan via `apt-get`.
+
+## Het paneel in Nemo (besloten 1 december 2026)
+
+Nemo kent geen eigen zijpaneel voor uitbreidingen. De uitbreiding draait in het Nemo-proces en zet de bestandsweergave (de `GtkPaned` met `NemoWindowPane`) samen met het paneel in een nieuwe verstelbare verdeling, rechts van de bestanden, zoals in de demo. Daarin draait dezelfde webweergave en brug als in het eigen venster (`oa_verkenner/web.py`).
+
+- **Selectie volgen:** Nemo meldt een andere selectie niet aan uitbreidingen. Het paneel volgt haar zelf: in de lijstweergave via de selectie van de `GtkTreeView` (model `NemoListModel`, kolom 0 is het bestand), in de pictogram- en compacte weergave via het signaal `selection-changed` van `NemoIconViewContainer` met de namen uit de toegankelijkheidslaag. Geen selectie: de documenten in de map. Blijft het gekozen bestand in de selectie, dan blijft het paneel staan.
+- **Bediening:** de knop *Paneel* in de balk en Ctrl+Alt+A; open of dicht en de breedte worden onthouden (`~/.config/oa-verkenner/nemo.json`). Het menu *Office Assistent* opent het paneel op Metadateren of Classificeren.
+- **Na een wijziging** laat de uitbreiding Nemo de emblemen en kolommen meteen opnieuw lezen en telt de balk opnieuw.
+- **Afweging:** dit leunt op de opbouw van het Nemo-venster (Nemo 6), die geen vaste koppelvlak is. Lukt het plaatsen niet, of staat `"paneelInNemo": false` in de instellingen, dan opent het eigen venster. Een paneel kost per Nemo-venster het geheugen van een webweergave; het wordt pas geladen als het open gaat.
 
 ## Fase B: de WebDAV-ingang van het platform
 
@@ -78,4 +87,4 @@ davs://dav.<domein>/
 
 ## Stand (1 december 2026)
 
-Fase A is gebouwd (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0). Lokaal getest, op een virtueel scherm tegen een lokaal platform: in Nemo de balk, de vier kolommen en de emblemen; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Nog niet beproefd: het rechtermuismenu en het tabblad in *Eigenschappen* met de muis, en Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het venster. Fase B en C zijn niet begonnen.
+Fase A is gebouwd (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0). Lokaal getest, op een virtueel scherm tegen een lokaal platform: in Nemo de balk, de vier kolommen en de emblemen; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Daarna (verkenner 0.2.0, oa-adapters 0.26.0, uitrol 0.41.0) het paneel in Nemo zelf, getest in de lijst- en pictogramweergave, met het rechtermuismenu, Ctrl+Alt+A, de knop *Paneel* en vastleggen vanuit het paneel. Nog niet beproefd: het tabblad in *Eigenschappen* met de muis, en Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het paneel. Fase B en C zijn niet begonnen.
