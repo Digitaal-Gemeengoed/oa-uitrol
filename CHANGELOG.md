@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.47.0 — 2026-12-01
+
+- Verkenner: tekentjes achter de naam in de lijstweergave van Nemo, zoals in de demo. Werkplaats: oa-adapters 0.32.0 (verkenner 0.8.0). Bijwerken: `bijwerken.sh` op VPS 1 en de verkenner opnieuw installeren.
+
 ## 0.46.0 — 2026-12-01
 
 - **Verkenner: kolommen en pictogrammen zoals in de demo** (Status, Lock, Classificatie, Bewaring, Kenmerk, Gewijzigd door; emblemen; eigen pictogram per soort dossier en voor een zaak). Werkplaats: oa-contract 0.16.3, opendop-mini 0.22.1, oa-adapters 0.31.0 (verkenner 0.7.0).

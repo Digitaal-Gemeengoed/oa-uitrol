@@ -56,7 +56,7 @@ Zoals in de demo.
   - Nemo bewaart het pictogram per gebruiker op de eigen computer (gvfs-metadata `metadata::custom-icon`), ook voor netwerkschijven.
   - De assistent zet het als hij de kenmerken van de map bijwerkt.
 - **Soort dossier:** dossier versie 2 heeft het verplichte veld *Soort dossier*. Dossiers van versie 1 houden het algemene pictogram.
-- **Emblemen:** legal hold, onder bewaartermijn, nog metadateren, vertrouwelijk, wijzigingsvoorstel, in gebruik. Nemo toont er een paar; het belangrijkste eerst.
+- **Emblemen** (op het pictogram): het belangrijkste, zie hieronder bij de tekentjes.
 - **Kolommen:**
   - **Status (OA):** de status als het object die heeft (in bewerking, definitief, lopend, afgesloten), anders zakelijk, persoonlijk of nog metadateren.
   - **Lock:** wat het object vastzet. Dat is *in gebruik door …* (een kantoorprogramma heeft het open: het vergrendelbestand van LibreOffice of Office ernaast), *vergrendeld* (de status), *legal hold* (ook van de aggregatie) en *bewaartermijn* (Object Lock).
@@ -64,6 +64,11 @@ Zoals in de demo.
   - **Bewaring:** de datum, *blijvend bewaren*, of de termijn met *nog niet ingegaan*.
   - **Kenmerk:** het zaaknummer of dossierkenmerk.
   - **Gewijzigd door (OA):** wie het laatst iets vastlegde in het platform.
+- **Tekentjes achter de naam** (alleen Nemo; de Windows Verkenner kan het niet). In de lijstweergave staan in de naamkolom kleine tekentjes in de stijl en kleuren van de demo: vertrouwelijk, in gebruik, wijzigingsvoorstel, legal hold, onder bewaartermijn, vergrendeld, persoonlijk en nog metadateren, met een tooltip.
+  - Nemo heeft daar geen koppelvlak voor. De uitbreiding draait in het Nemo-proces en voegt de tekentjes toe aan de naamkolom van de lijst (een GtkTreeView), zoals het paneel in het venster.
+  - Bij het tekenen wordt niets gelezen; de kenmerken komen van het lezen per bestand.
+  - Nemo laat de naam de kolom vullen, dus de tekentjes staan rechts in de naamkolom, niet direct achter de tekst.
+  - In de pictogramweergave kan dit niet. Daar blijven de belangrijkste emblemen op het pictogram: in het platform, legal hold, vergrendeld, persoonlijk, in gebruik en vernietigd.
 - Nemo toont alleen tekst in kolommen, dus zonder de gekleurde labels van de demo. *In gebruik* ziet Nemo pas bij vernieuwen (F5) of opnieuw openen van de map: Nemo meldt verborgen vergrendelbestanden niet.
 
 ## Afwegingen
