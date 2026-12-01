@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.49.0 — 2026-12-01
+
+- Verkenner: de lijst met gekozen bestanden en mappen staat in een eigen paneel, *Objecten*, in plaats van boven het paneel; bovenaan blijft het gekozen stuk. Werkplaats: oa-paneel 0.25.0, oa-adapters 0.34.0. Bijwerken: `bijwerken.sh` op VPS 1 (Nemo en de Windows-verkenner hoeven niet opnieuw te worden geïnstalleerd).
+
 ## 0.48.0 — 2026-12-01
 
 - Verkenner voor Windows (nieuw, nog niet op Windows getest): de assistent in een eigen venster naast de Windows Verkenner, met rechtermuismenu en een pictogram voor dossier en zaak. Kaart op de Office-pagina, regel in *Wat werkt waar*, ontwerp `docs/ontwerp/verkenner-windows.md`. Werkplaats: oa-adapters 0.33.0 (verkenner 0.8.1, verkenner-windows 0.1.0), oa-integratielaag 0.17.3. Bijwerken: `bijwerken.sh` op VPS 1.
