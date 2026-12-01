@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.42.1 — 2026-12-01
+
+- Pagina **Office-programma's**, kaart **Verkenner**: bijwerken naar een nieuwe versie is opnieuw `./installeer.sh` starten; eerst verwijderen hoeft niet, instellingen en aanmelding blijven bewaard.
+
 ## 0.42.0 — 2026-12-01
 
 - Pagina **Office-programma's**, kaart **Verkenner**: werkt ook op gekoppelde WebDAV-schijven; de identificatie staat in het bestand zelf, ook in pdf's.
