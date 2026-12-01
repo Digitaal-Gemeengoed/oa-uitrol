@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.45.0 — 2026-12-01
+
+- **Mappen, dossiers en zaken.** Ontwerp `docs/ontwerp/aggregaties.md`. Werkplaats: oa-contract 0.16.2, opendop-mini 0.22.0 (migratie 015), oa-kern 0.16.3, oa-paneel 0.24.4, oa-adapters 0.30.0 (verkenner 0.6.0), oa-integratielaag 0.17.2.
+- Office-pagina: de verkenner registreert ook mappen (map, dossier, zaak).
+- Bijwerken: `sudo /opt/oa-uitrol/server/bijwerken.sh` op VPS 2 (platform; migratie 015 en de standaardtypen map, dossier en zaak komen vanzelf) en op VPS 1 (integratielaag). Daarna de verkenner opnieuw installeren (`./installeer.sh` overschrijft de oude).
+
 ## 0.44.0 — 2026-12-01
 
 - **Bewaren en vernietigen.** Ontwerp `docs/ontwerp/vernietigen.md`. Werkplaats: oa-contract 0.16.1, opendop-mini 0.21.0 (migratie 014), oa-kern 0.16.2, oa-paneel 0.24.3, oa-adapters 0.29.0 (verkenner 0.5.0), oa-integratielaag 0.17.1. Beheerportaal oa-beheer 0.22.0 (migratie 010).
