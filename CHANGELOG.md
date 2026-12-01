@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.45.1 — 2026-12-01
+
+- Werkplaats: oa-paneel 0.24.5 en oa-adapters 0.30.1 (een handje boven knoppen in het paneel). Bijwerken: `bijwerken.sh` op VPS 1.
+
 ## 0.45.0 — 2026-12-01
 
 - **Mappen, dossiers en zaken.** Ontwerp `docs/ontwerp/aggregaties.md`. Werkplaats: oa-contract 0.16.2, opendop-mini 0.22.0 (migratie 015), oa-kern 0.16.3, oa-paneel 0.24.4, oa-adapters 0.30.0 (verkenner 0.6.0), oa-integratielaag 0.17.2.
