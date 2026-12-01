@@ -61,6 +61,8 @@ services:
     environment:
       OA_AUTH: ${OA_AUTH:-oidc}
       OA_BASIS_URL: https://oa.${DOMEIN}
+      # Nextcloud (en straks SharePoint) die de assistent in een iframe mogen tonen; leeg = geen.
+      OA_SAMENWERK: ${OA_SAMENWERK:-}
       OIDC_ISSUER: https://id.${DOMEIN}/realms/gemeenten
       OIDC_CLIENT_ID: oa-integratielaag
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?}

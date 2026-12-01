@@ -241,6 +241,30 @@ td.g, td.o { color: var(--gepland); }
           <a class="knop vol" data-oa="/verkenner/oa-verkenner-windows.zip" href="https://oa.haarlem.dev/verkenner/oa-verkenner-windows.zip">Verkenner voor Windows downloaden<span data-versie-knop="verkenner-windows"></span></a>
         </div>
       </article>
+
+      <article class="kaart" aria-labelledby="k-nextcloud">
+        <h3 id="k-nextcloud">Nextcloud</h3>
+        <p class="soort">App voor Bestanden · Nextcloud 33 en nieuwer · voor de beheerder van de Nextcloud</p>
+        <ul class="apps" aria-label="Toepassingen">
+          <li class="werkt">Bestanden</li>
+          <li class="werkt">Mappen</li>
+        </ul>
+        <p>De assistent in Bestanden van Nextcloud. In de zijbalk staat een tabblad <strong>Assistent</strong> met dezelfde panelen als in de verkenner: Overzicht, <strong>Objecten</strong> (bij een map of meer bestanden: de lijst, en <strong>Naar het platform</strong>), Metadateren en Classificeren. In het menu van een bestand of map staat <strong>Office Assistent</strong>, met Assistent openen, Metadateren en Classificeren, ook voor meer bestanden tegelijk. Achter de naam staan tekentjes, zoals in Nemo: <em>in het platform</em>, vertrouwelijk, legal hold, onder bewaartermijn, vergrendeld, nog metadateren; een klik erop opent de assistent. De identificatie van een stuk staat in de metadata van het bestand in Nextcloud (iedereen die het bestand ziet, ziet haar) en bij kantoorbestanden ook in het bestand zelf: vastleggen maakt één nieuwe versie. Een map kun je vastleggen als map, dossier of zaak, zoals in de verkenner. In de desktopclient (vanaf 33) en de mobiele apps staat <strong>Office Assistent</strong> in het menu van een bestand; dat opent het bestand in Nextcloud met de assistent. Staat Nextcloud op een ander domein dan de assistent, dan log je in via een eigen venster (sta pop-ups toe).</p>
+        <p class="versie">Versie <code data-versie="nextcloud">…</code>. De beheerder ziet de geïnstalleerde versie in Nextcloud bij <strong>Apps</strong>.</p>
+        <details>
+          <summary>Installeren (beheerder van de Nextcloud)</summary>
+          <ol>
+            <li>Download het archief en pak het uit in de map <code>apps</code> (of <code>custom_apps</code>) van Nextcloud: <code>tar xzf officeassistent-*.tar.gz -C apps/</code>. Het adres van deze assistent zit er al in.</li>
+            <li>Zet de app aan: <code>occ app:enable officeassistent</code>.</li>
+            <li>Laat de beheerder van de assistent het adres van je Nextcloud toevoegen aan <code>OA_SAMENWERK</code> (VPS 1). Zonder dat toont de assistent zich niet in het tabblad.</li>
+            <li>Een ander adres van de assistent: <code>occ config:app:set officeassistent basis --value=https://oa.…</code>.</li>
+            <li><strong>Bijwerken:</strong> pak het nieuwe archief uit over het oude en voer <code>occ upgrade</code> uit. De metadata bij de bestanden blijft.</li>
+          </ol>
+        </details>
+        <div class="acties">
+          <a class="knop vol" data-oa="/nextcloud/officeassistent.tar.gz" href="https://oa.haarlem.dev/nextcloud/officeassistent.tar.gz">Nextcloud-app downloaden<span data-versie-knop="nextcloud"></span></a>
+        </div>
+      </article>
     </div>
 
     <h2 id="stand">Wat werkt waar</h2>
@@ -256,6 +280,7 @@ td.g, td.o { color: var(--gepland); }
           <tr><th scope="row">LibreOffice op de computer</th><td class="w">werkt (Writer)</td><td class="w">werkt (Calc)</td><td class="w">werkt (Impress)</td><td>webpaneel van de server in de zijbalk (Linux; Windows en Mac als proef); anders het eigen paneel (alleen Writer) en het paneel in de browser</td></tr>
           <tr><th scope="row">Verkenner Nemo (Linux)</th><td class="w">werkt (docx, odt, pdf, txt)</td><td class="w">registreren (xlsx, ods)</td><td class="w">registreren (pptx, odp)</td><td>webpaneel van de server rechts in het Nemo-venster, volgt de selectie (Overzicht, Metadateren, Classificeren); kolommen, emblemen en een tabblad in Nemo</td></tr>
           <tr><th scope="row">Windows Verkenner</th><td class="o">gebouwd, ongetest (docx, odt, pdf, txt)</td><td class="o">registreren (xlsx, ods)</td><td class="o">registreren (pptx, odp)</td><td>webpaneel van de server in een eigen venster naast de Verkenner, volgt de selectie; rechtermuismenu, pictogram voor dossier en zaak; geen kolommen of emblemen</td></tr>
+          <tr><th scope="row">Nextcloud (Bestanden)</th><td class="w">werkt (docx, odt, pdf, txt)</td><td class="w">registreren (xlsx, ods)</td><td class="w">registreren (pptx, odp)</td><td>webpaneel van de server als tabblad in de zijbalk (Overzicht, Objecten, Metadateren, Classificeren); menu, tekentjes in de lijst, menu in de desktopclient</td></tr>
         </tbody>
       </table>
     </div>

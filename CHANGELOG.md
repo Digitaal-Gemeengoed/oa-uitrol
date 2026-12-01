@@ -1,5 +1,15 @@
 # Wijzigingen
 
+## 0.50.0 — 2026-12-01
+
+- **Nextcloud:** de assistent als app in Bestanden (Nextcloud 33 en nieuwer). Een tabblad in de zijbalk met de panelen, een menu, tekentjes in de lijst en het menu in de desktopclient.
+  - Op de Office-pagina staan een kaart met de installatiestappen en een regel in *Wat werkt waar*.
+  - Ontwerp: `docs/ontwerp/samenwerken.md`, ook over de bestandsclient van Nextcloud.
+- **Nieuwe instelling `OA_SAMENWERK` (VPS 1):** de adressen van de Nextcloud-omgevingen die de assistent mogen tonen (zie `voorbeeld.env`).
+- **Werkplaats:**
+  - oa-adapters 0.35.0 (verkenner 0.8.2, Nextcloud-app 0.1.0, met `pdfjs-dist`) en oa-integratielaag 0.18.0.
+  - Bijwerken: `bijwerken.sh` op VPS 1, met `OA_SAMENWERK` in `.env`.
+
 ## 0.49.0 — 2026-12-01
 
 - Verkenner: de lijst met gekozen bestanden en mappen staat in een eigen paneel, *Objecten*, in plaats van boven het paneel; bovenaan blijft het gekozen stuk. Werkplaats: oa-paneel 0.25.0, oa-adapters 0.34.0. Bijwerken: `bijwerken.sh` op VPS 1 (Nemo en de Windows-verkenner hoeven niet opnieuw te worden geïnstalleerd).
