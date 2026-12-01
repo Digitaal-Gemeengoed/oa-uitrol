@@ -19,7 +19,7 @@ Nemo (6.x) heeft een Python-uitbreiding (`nemo-python`). Een eigen zijbalk zoals
 | Plek in Nemo | Voorziening in nemo-python | Wat de assistent er doet |
 |---|---|---|
 | Rechtermuismenu | `MenuProvider` | *Office Assistent* → Eigenschappen, Classificeren, Naar het platform; opent het assistentvenster voor de selectie |
-| Tabblad in *Eigenschappen* | `PropertyPageProvider` | Het paneel (webweergave) voor dat ene bestand |
+| Tabblad in *Eigenschappen* | `PropertyPageProvider` | Een samenvatting (GTK) van de kenmerken, met knoppen naar het assistentvenster |
 | Pictogrammen en kolommen | `InfoProvider`, `ColumnProvider` | Embleem *in het platform*, *vergrendeld*, *geanonimiseerd*; kolommen Status, Classificatie, Bewaren tot |
 | Balk boven de lijst | `LocationWidgetProvider` | Per map: hoeveel stukken al in het platform staan, en een knop naar de assistent |
 
@@ -32,7 +32,7 @@ Nemo ──(nemo-python: menu, tabblad, emblemen, kolommen, balk)──┐
                                                                ▼
                                    oa-verkenner (eigen proces, één per gebruiker)
                                    ├─ assistentvenster (GTK + WebKitGTK, het paneel)
-                                   ├─ lokale brug (127.0.0.1, sleutel, zoals oa_brug)
+                                   ├─ brug in het venster (berichtenkanaal van WebKit, sleutel per start)
                                    └─ sessie bij de integratielaag (aanmelden zoals LibreOffice)
                                                                │
                                                                ▼
@@ -40,10 +40,10 @@ Nemo ──(nemo-python: menu, tabblad, emblemen, kolommen, balk)──┐
 ```
 
 - **Werkomgeving `verkenner`** (oa-adapters): een adapter voor één bestand. Inhoud: de tekst uit het bestand (docx, odt, pdf, txt; de brug haalt de tekst eruit). Eigenschappen: bij docx en odt in het bestand zelf (zoals in de editor), anders alleen in het platform. Bestand opleveren: de bytes. Geen tekst vervangen, geen anonimiseren in het document.
-- **Herkennen:** wat al in het platform staat, herkent de assistent aan de identificatie in het bestand (de afdruk in docx en odt, zoals nu) of, bij andere bestanden, aan een uitgebreid attribuut van het bestandssysteem (`user.oa.identificatie`). Zonder beide: aan de SHA-256 van de inhoud.
-- **Meerdere bestanden:** het venster toont de selectie als lijst; per bestand het gewone paneel, en *Alles naar het platform* voor de hele selectie (met één objecttype en classificatie voor allemaal, of per bestand).
-- **Emblemen en kolommen** komen uit een kleine cache in het oa-verkenner-proces (per bestand: identificatie, status, classificatie, bewaren tot), bijgewerkt bij openen van een map en na elke handeling. Nemo vraagt ze bij het tonen van een map; zonder sessie of verbinding blijven ze leeg, Nemo blijft snel.
-- **Installeren:** een `.deb`-pakket (of een script) met de Nemo-uitbreiding, het programma en de afhankelijkheden (`nemo-python`, `python3-gi`, `gir1.2-webkit2-4.1`).
+- **Herkennen:** wat al in het platform staat, herkent de assistent aan de identificatie in het bestand (de afdruk in docx en odt, zoals nu) of, bij andere bestanden, aan het uitgebreide attribuut `user.oa.afdruk`. De kenmerken voor Nemo staan in `user.oa.kenmerken` (of, zonder attributen, in een cache in de thuismap).
+- **Meerdere bestanden:** het venster toont de selectie als lijst; per bestand het gewone paneel, en *Naar het platform (n)* voor de nieuwe bestanden in de selectie, met één objecttype voor allemaal; wat dan nog ontbreekt vul je per stuk aan.
+- **Emblemen en kolommen** komen uit de kenmerken bij het bestand (identificatie, status, classificatie, bewaren tot), die het assistentvenster bijwerkt na elke handeling en op de achtergrond. Nemo leest ze zonder netwerk, dus Nemo blijft snel, ook zonder sessie.
+- **Installeren:** een zip van de server met `installeer.sh` (per gebruiker, zonder root) voor de Nemo-uitbreiding en het programma; ontbrekende pakketten (`nemo-python`, `python3-gi`, `gir1.2-webkit2-4.1`, `poppler-utils`) biedt het script aan via `apt-get`.
 
 ## Fase B: de WebDAV-ingang van het platform
 
@@ -78,4 +78,4 @@ davs://dav.<domein>/
 
 ## Stand (1 december 2026)
 
-Fase A is gebouwd en lokaal getest (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0): in Nemo het menu, de vier kolommen, de emblemen, het tabblad in *Eigenschappen* en de balk; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Nog niet beproefd: Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het venster. Fase B en C zijn niet begonnen.
+Fase A is gebouwd (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0). Lokaal getest, op een virtueel scherm tegen een lokaal platform: in Nemo de balk, de vier kolommen en de emblemen; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Nog niet beproefd: het rechtermuismenu en het tabblad in *Eigenschappen* met de muis, en Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het venster. Fase B en C zijn niet begonnen.
