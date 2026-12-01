@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.43.1 — 2026-12-01
+
+- Werkplaats: oa-adapters 0.28.1 (verkenner 0.4.1: werkkopieën worden na gebruik verwijderd).
+
 ## 0.43.0 — 2026-12-01
 
 - Werkplaats: oa-adapters 0.28.0 (verkenner 0.4.0: werkkopie en één upload per handeling op een netwerkschijf; een geweigerde upload wordt gemeld).
