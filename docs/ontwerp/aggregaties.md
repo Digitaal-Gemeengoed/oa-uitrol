@@ -48,6 +48,24 @@ Erven omdat een bestand in een map staat, is de aanname die OpenDOP bestrijdt (D
 - **Naar het platform (n)** bij een geregistreerde map heeft het vinkje *Ook bij dossier … voegen* (standaard aan).
 - **In Nemo:** het embleem en de kolommen ook bij mappen; de balk zegt *deze map is een dossier in het platform*. Bij een vernietigde map haalt *Deze kopie verwijderen…* alleen `.oa-map` weg, nooit de map.
 
+## Pictogrammen, emblemen en kolommen (1 december 2026)
+
+Zoals in de demo.
+
+- **Mappictogram:** een map die een zaak of dossier is, krijgt in Nemo het pictogram van de demo. Er is een pictogram voor de zaak, voor elke soort dossier (projectdossier, objectdossier, personeelsdossier, Woo-dossier) en een algemeen dossierpictogram. Een gewone map blijft een gele map met het embleem.
+  - Nemo bewaart het pictogram per gebruiker op de eigen computer (gvfs-metadata `metadata::custom-icon`), ook voor netwerkschijven.
+  - De assistent zet het als hij de kenmerken van de map bijwerkt.
+- **Soort dossier:** dossier versie 2 heeft het verplichte veld *Soort dossier*. Dossiers van versie 1 houden het algemene pictogram.
+- **Emblemen:** legal hold, onder bewaartermijn, nog metadateren, vertrouwelijk, wijzigingsvoorstel, in gebruik. Nemo toont er een paar; het belangrijkste eerst.
+- **Kolommen:**
+  - **Status (OA):** de status als het object die heeft (in bewerking, definitief, lopend, afgesloten), anders zakelijk, persoonlijk of nog metadateren.
+  - **Lock:** wat het object vastzet. Dat is *in gebruik door …* (een kantoorprogramma heeft het open: het vergrendelbestand van LibreOffice of Office ernaast), *vergrendeld* (de status), *legal hold* (ook van de aggregatie) en *bewaartermijn* (Object Lock).
+  - **Classificatie:** kort, bijvoorbeeld *11.1.6 Verleend*.
+  - **Bewaring:** de datum, *blijvend bewaren*, of de termijn met *nog niet ingegaan*.
+  - **Kenmerk:** het zaaknummer of dossierkenmerk.
+  - **Gewijzigd door (OA):** wie het laatst iets vastlegde in het platform.
+- Nemo toont alleen tekst in kolommen, dus zonder de gekleurde labels van de demo. *In gebruik* ziet Nemo pas bij vernieuwen (F5) of opnieuw openen van de map: Nemo meldt verborgen vergrendelbestanden niet.
+
 ## Afwegingen
 
 - **Live erven** (gekozen) tegenover een kopie bij vastleggen. Live betekent dat een sluitende zaak meteen doorwerkt en dat er één bron is. Daar staat tegenover dat de classificatie van een stuk kan veranderen zonder handeling op dat stuk. Dat is verantwoord, omdat de wijziging aan de aggregatie zelf een gebeurtenis is.
@@ -56,7 +74,7 @@ Erven omdat een bestand in een map staat, is de aanname die OpenDOP bestrijdt (D
 
 ## Stand (1 december 2026)
 
-- Gebouwd: oa-contract 0.16.2, opendop-mini 0.22.0 (migratie 015), oa-kern 0.16.3, oa-paneel 0.24.4, oa-adapters 0.30.0 (verkenner 0.6.0), oa-integratielaag 0.17.2.
+- Gebouwd: oa-contract 0.16.2, opendop-mini 0.22.0 (migratie 015), oa-kern 0.16.3, oa-paneel 0.24.4, oa-adapters 0.30.0 (verkenner 0.6.0), oa-integratielaag 0.17.2. Pictogrammen en kolommen: oa-contract 0.16.3, opendop-mini 0.22.1, oa-adapters 0.31.0 (verkenner 0.7.0), getest in Nemo.
 - Getest:
   - het platform (4 nieuwe tests; 87 van 87 geslaagd);
   - in Nemo op een virtueel scherm: een map vastleggen als dossier; twee bestanden vastleggen en er meteen bij voegen (vertrouwelijkheid verhoogd); erven van de classificatie; afwijken met een reden; het embleem en de kolommen bij de map.

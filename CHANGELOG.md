@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.46.0 — 2026-12-01
+
+- **Verkenner: kolommen en pictogrammen zoals in de demo** (Status, Lock, Classificatie, Bewaring, Kenmerk, Gewijzigd door; emblemen; eigen pictogram per soort dossier en voor een zaak). Werkplaats: oa-contract 0.16.3, opendop-mini 0.22.1, oa-adapters 0.31.0 (verkenner 0.7.0).
+- Bijwerken: `bijwerken.sh` op VPS 2 (platform: dossier versie 2 komt vanzelf) en VPS 1 (integratielaag); de verkenner opnieuw installeren (zet ook de kolommen aan).
+
 ## 0.45.1 — 2026-12-01
 
 - Werkplaats: oa-paneel 0.24.5 en oa-adapters 0.30.1 (een handje boven knoppen in het paneel). Bijwerken: `bijwerken.sh` op VPS 1.
