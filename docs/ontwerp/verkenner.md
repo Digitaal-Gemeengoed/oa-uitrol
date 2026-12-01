@@ -52,7 +52,7 @@ Nemo kent geen eigen zijpaneel voor uitbreidingen. De uitbreiding draait in het 
 - **Selectie volgen:** Nemo meldt een andere selectie niet aan uitbreidingen. Het paneel volgt haar zelf: in de lijstweergave via de selectie van de `GtkTreeView` (model `NemoListModel`, kolom 0 is het bestand), in de pictogram- en compacte weergave via het signaal `selection-changed` van `NemoIconViewContainer` met de namen uit de toegankelijkheidslaag. Geen selectie: de documenten in de map. Blijft het gekozen bestand in de selectie, dan blijft het paneel staan.
 - **Bediening:** de knop *Paneel* in de balk en Ctrl+Alt+A; open of dicht en de breedte worden onthouden (`~/.config/oa-verkenner/nemo.json`). Het menu *Office Assistent* opent het paneel op Metadateren of Classificeren.
 - **Na een wijziging** laat de uitbreiding Nemo de emblemen en kolommen meteen opnieuw lezen en telt de balk opnieuw.
-- **Afweging:** dit leunt op de opbouw van het Nemo-venster (Nemo 6), die geen vaste koppelvlak is. Lukt het plaatsen niet, of staat `"paneelInNemo": false` in de instellingen, dan opent het eigen venster. Een paneel kost per Nemo-venster het geheugen van een webweergave; het wordt pas geladen als het open gaat.
+- **Afweging:** dit leunt op de opbouw van het Nemo-venster (Nemo 6), die geen vast koppelvlak is. Lukt het plaatsen niet, of staat `"paneelInNemo": false` in de instellingen, dan opent het eigen venster. Een paneel kost per Nemo-venster het geheugen van een webweergave; het wordt pas geladen als het open gaat.
 
 ## Fase B: de WebDAV-ingang van het platform
 
