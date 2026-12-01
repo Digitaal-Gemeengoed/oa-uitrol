@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.42.0 — 2026-12-01
+
+- Pagina **Office-programma's**, kaart **Verkenner**: werkt ook op gekoppelde WebDAV-schijven; de identificatie staat in het bestand zelf, ook in pdf's.
+- Werkplaats: oa-adapters 0.27.0.
+- Ontwerp `docs/ontwerp/verkenner.md`: gewone WebDAV-schijven en de afdruk in het bestand.
+
 ## 0.41.0 — 2026-12-01
 
 - Pagina **Office-programma's**, kaart **Verkenner (Nemo, Linux)**: het paneel staat nu in Nemo zelf (knop **Paneel**, Ctrl+Alt+A), met de terugval naar het eigen venster; de tabel *Wat werkt waar* aangepast.

@@ -54,6 +54,20 @@ Nemo kent geen eigen zijpaneel voor uitbreidingen. De uitbreiding draait in het 
 - **Na een wijziging** laat de uitbreiding Nemo de emblemen en kolommen meteen opnieuw lezen en telt de balk opnieuw.
 - **Afweging:** dit leunt op de opbouw van het Nemo-venster (Nemo 6), die geen vast koppelvlak is. Lukt het plaatsen niet, of staat `"paneelInNemo": false` in de instellingen, dan opent het eigen venster. Een paneel kost per Nemo-venster het geheugen van een webweergave; het wordt pas geladen als het open gaat.
 
+## Gewone WebDAV-schijven en de afdruk in het bestand (besloten 1 december 2026)
+
+Een stuk moet geregistreerd kunnen worden waar het ook staat, ook op een gekoppelde WebDAV-schijf (Nextcloud, SharePoint en dergelijke). Daarom staat de identificatie (de afdruk) in het bestand zelf, niet alleen ernaast:
+
+- **docx, xlsx, pptx, odt, ods, odp:** documenteigenschap `oa-afdruk`, zoals de editors haar schrijven.
+- **pdf:** `/OaAfdruk` in het Info-woordenboek, als incrementele update: alleen toevoegen, de bestaande bytes blijven gelijk. Een digitale handtekening blijft geldig (getoetst met pyHanko: intact en geldig, de toevoeging geldt als toegestane metadata-update). Ook pdf's met kruisverwijzings- en objectstromen en gelineariseerde pdf's; niet versleutelde pdf's.
+- **txt, md, csv:** geen plek in het bestand; het uitgebreide attribuut `user.oa.afdruk`, of op een schijf zonder attributen niets (herkennen op hash is een latere stap).
+
+Of de inhoud sinds de laatste versie is gewijzigd, bepaalt de assistent op de tekst (de html-weergave), niet op de bytes; de afdruk verandert de tekst niet.
+
+Nemo geeft een gekoppelde schijf (`davs://`, ook `smb://`, `sftp://`) via gvfs een pad onder `/run/user/…/gvfs/`; dat gebruikt de verkenner. Op zo'n schijf (en op andere netwerkkoppelingen) opent Nemo voor kolommen en emblemen geen bestanden: ze komen uit een lijst op de eigen computer (`~/.cache/oa-verkenner/kenmerken.json`), die geldt zolang grootte en tijd van het bestand gelijk zijn. Het paneel leest de afdruk (bij een pdf alleen het eind van het bestand) en vult die lijst. Schrijven gaat in één keer (gvfs stuurt het als één PUT), via een tijdelijk bestand op de eigen computer.
+
+In Nemo draait de koppeling met de bestanden in een eigen hulpproces (`oa_verkenner/hulp.py`): Nemo geeft Python-threads in een uitbreiding maar af en toe de beurt, en een trage netwerkschijf mag Nemo niet ophouden.
+
 ## Fase B: de WebDAV-ingang van het platform
 
 Het platform kent objecten met versies, metadata en classificatie, maar geen namen en mappen. Een WebDAV-ingang maakt daar een bestandssysteem van, per gemeente en per persoon:
@@ -87,4 +101,4 @@ davs://dav.<domein>/
 
 ## Stand (1 december 2026)
 
-Fase A is gebouwd (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0). Lokaal getest, op een virtueel scherm tegen een lokaal platform: in Nemo de balk, de vier kolommen en de emblemen; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Daarna (verkenner 0.2.0, oa-adapters 0.26.0, uitrol 0.41.0) het paneel in Nemo zelf, getest in de lijst- en pictogramweergave, met het rechtermuismenu, Ctrl+Alt+A, de knop *Paneel* en vastleggen vanuit het paneel. Nog niet beproefd: het tabblad in *Eigenschappen* met de muis, en Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het paneel. Fase B en C zijn niet begonnen.
+Fase A is gebouwd (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0). Lokaal getest, op een virtueel scherm tegen een lokaal platform: in Nemo de balk, de vier kolommen en de emblemen; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Daarna (verkenner 0.2.0, oa-adapters 0.26.0, uitrol 0.41.0) het paneel in Nemo zelf, getest in de lijst- en pictogramweergave, met het rechtermuismenu, Ctrl+Alt+A, de knop *Paneel* en vastleggen vanuit het paneel. Daarna (verkenner 0.3.0, oa-adapters 0.27.0, uitrol 0.42.0) gewone WebDAV-schijven en de afdruk in de pdf, getest met een WebDAV-server (wsgidav) gekoppeld via gvfs zoals in Linux Mint: een stuk van een collega herkend en uit het platform getoond, twee nieuwe stukken vastgelegd met de afdruk in het bestand op de server. Nog niet beproefd: het tabblad in *Eigenschappen* met de muis, en Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het paneel. Fase B en C zijn niet begonnen.
