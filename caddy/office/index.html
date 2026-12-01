@@ -216,6 +216,31 @@ td.g, td.o { color: var(--gepland); }
           <a class="knop vol" data-oa="/verkenner/oa-verkenner.zip" href="https://oa.haarlem.dev/verkenner/oa-verkenner.zip">Verkenner downloaden<span data-versie-knop="verkenner"></span></a>
         </div>
       </article>
+
+      <article class="kaart" aria-labelledby="k-verkenner-win">
+        <h3 id="k-verkenner-win">Verkenner (Windows)</h3>
+        <p class="soort">Eigen venster naast de Windows Verkenner, met rechtermuismenu · Windows 10 en 11 · gebouwd, nog niet op Windows getest</p>
+        <ul class="apps" aria-label="Toepassingen">
+          <li class="werkt">Bestanden</li>
+          <li class="werkt">Mappen</li>
+        </ul>
+        <p>Hetzelfde paneel als in Nemo, maar in een eigen venster rechts op het scherm: de Windows Verkenner laat geen paneel in het venster zelf toe. Het venster volgt wat je in de Verkenner selecteert (in het actieve tabblad). Klik met de rechtermuisknop op een document of map en kies <strong>Office Assistent</strong>: <strong>Assistent openen</strong>, <strong>Metadateren</strong> of <strong>Classificeren</strong>. In Windows 11 staat dat onder <strong>Meer opties weergeven</strong> (of <kbd>Shift</kbd>+<kbd>F10</kbd>). Kies je meerdere bestanden, dan komen ze samen in het ene venster. Een map die een dossier of zaak is, krijgt een eigen pictogram (via <code>desktop.ini</code>). De identificatie komt in het bestand zelf, zoals bij Nemo; bij platte tekst in een verborgen gegevensstroom van NTFS. Wat Windows niet kan zonder een eigen synchronisatieprogramma: extra kolommen, emblemen en tekentjes achter de naam. Die volgen later met een Cloud Files-client. Het adres van deze omgeving zit al in de download.</p>
+        <p class="versie">Versie <code data-versie="verkenner-windows">…</code>. Je eigen versie staat in <code>%LOCALAPPDATA%\OfficeAssistent\app\versie.txt</code>; is die lager, installeer dan opnieuw.</p>
+        <details>
+          <summary>Installeren</summary>
+          <ol>
+            <li>Download het zip-bestand. Blokkeert Windows het, klik dan met de rechtermuisknop op de zip, <strong>Eigenschappen</strong>, vink <strong>Deblokkeren</strong> aan. Pak het daarna uit.</li>
+            <li>Dubbelklik <code>installeer.cmd</code> in de map <code>oa-verkenner-windows</code>. Beheerdersrechten zijn niet nodig. Vraagt SmartScreen of je het wilt uitvoeren: <strong>Meer informatie</strong>, <strong>Toch uitvoeren</strong>.</li>
+            <li>Het script haalt een eigen Python op (python.org) met pywebview, pywin32 en pypdf (PyPI): de eerste keer is internet nodig. Alles komt in <code>%LOCALAPPDATA%\OfficeAssistent</code>. De WebView2 Runtime moet er zijn; op Windows 11 is dat standaard zo.</li>
+            <li>Start <strong>Office Assistent</strong> uit het Startmenu of via de rechtermuisknop, en log in het venster in.</li>
+            <li><strong>Bijwerken naar een nieuwe versie:</strong> download opnieuw, pak uit en dubbelklik <code>installeer.cmd</code>. Sluit eerst het venster. Je aanmelding en wat de assistent over je bestanden weet blijven bewaard.</li>
+            <li>Verwijderen: <code>verwijder.cmd</code> in dezelfde map.</li>
+          </ol>
+        </details>
+        <div class="acties">
+          <a class="knop vol" data-oa="/verkenner/oa-verkenner-windows.zip" href="https://oa.haarlem.dev/verkenner/oa-verkenner-windows.zip">Verkenner voor Windows downloaden<span data-versie-knop="verkenner-windows"></span></a>
+        </div>
+      </article>
     </div>
 
     <h2 id="stand">Wat werkt waar</h2>
@@ -230,6 +255,7 @@ td.g, td.o { color: var(--gepland); }
           <tr><th scope="row">Microsoft Office</th><td class="w">werkt (Word)</td><td class="o">gebouwd, ongetest (Excel)</td><td class="o">gebouwd, ongetest (PowerPoint)</td><td>webpaneel van de server, als taakvenster</td></tr>
           <tr><th scope="row">LibreOffice op de computer</th><td class="w">werkt (Writer)</td><td class="w">werkt (Calc)</td><td class="w">werkt (Impress)</td><td>webpaneel van de server in de zijbalk (Linux; Windows en Mac als proef); anders het eigen paneel (alleen Writer) en het paneel in de browser</td></tr>
           <tr><th scope="row">Verkenner Nemo (Linux)</th><td class="w">werkt (docx, odt, pdf, txt)</td><td class="w">registreren (xlsx, ods)</td><td class="w">registreren (pptx, odp)</td><td>webpaneel van de server rechts in het Nemo-venster, volgt de selectie (Overzicht, Metadateren, Classificeren); kolommen, emblemen en een tabblad in Nemo</td></tr>
+          <tr><th scope="row">Windows Verkenner</th><td class="o">gebouwd, ongetest (docx, odt, pdf, txt)</td><td class="o">registreren (xlsx, ods)</td><td class="o">registreren (pptx, odp)</td><td>webpaneel van de server in een eigen venster naast de Verkenner, volgt de selectie; rechtermuismenu, pictogram voor dossier en zaak; geen kolommen of emblemen</td></tr>
         </tbody>
       </table>
     </div>

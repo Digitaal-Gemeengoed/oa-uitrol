@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.48.0 — 2026-12-01
+
+- Verkenner voor Windows (nieuw, nog niet op Windows getest): de assistent in een eigen venster naast de Windows Verkenner, met rechtermuismenu en een pictogram voor dossier en zaak. Kaart op de Office-pagina, regel in *Wat werkt waar*, ontwerp `docs/ontwerp/verkenner-windows.md`. Werkplaats: oa-adapters 0.33.0 (verkenner 0.8.1, verkenner-windows 0.1.0), oa-integratielaag 0.17.3. Bijwerken: `bijwerken.sh` op VPS 1.
+
 ## 0.47.0 — 2026-12-01
 
 - Verkenner: tekentjes achter de naam in de lijstweergave van Nemo, zoals in de demo. Werkplaats: oa-adapters 0.32.0 (verkenner 0.8.0). Bijwerken: `bijwerken.sh` op VPS 1 en de verkenner opnieuw installeren.
