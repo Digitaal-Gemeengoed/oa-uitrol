@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.44.0 — 2026-12-01
+
+- **Bewaren en vernietigen.** Ontwerp `docs/ontwerp/vernietigen.md`. Werkplaats: oa-contract 0.16.1, opendop-mini 0.21.0 (migratie 014), oa-kern 0.16.2, oa-paneel 0.24.3, oa-adapters 0.29.0 (verkenner 0.5.0), oa-integratielaag 0.17.1. Beheerportaal oa-beheer 0.22.0 (migratie 010).
+- Bijwerken: `sudo /opt/oa-uitrol/server/bijwerken.sh` op VPS 2 (platform; migratie 014 loopt vanzelf) en op VPS 1 (integratielaag en portaal; migratie 010 loopt vanzelf). Daarna in het portaal de rechten `vernietiging.*` en `bewaren.manage` aan een groep geven, en de verkenner opnieuw installeren (`./installeer.sh` overschrijft de oude).
+
 ## 0.43.1 — 2026-12-01
 
 - Werkplaats: oa-adapters 0.28.1 (verkenner 0.4.1: werkkopieën worden na gebruik verwijderd).
