@@ -1,6 +1,7 @@
 # VPS 1 — toegang: reverse proxy met TLS en de integratielaag (met paneel,
 # demo-werkomgeving en de pagina's voor Word, Collabora en LibreOffice).
-# Optioneel Collabora Online (profiel "collabora"). Het beheerportaal
+# Optioneel Collabora Online (profiel "collabora") en Nextcloud met de Office
+# Assistent in Bestanden (profiel "nextcloud", cloud.<domein>). Het beheerportaal
 # (oa-admin.<domein>) met een eigen database. De enige VPS die van buiten
 # bereikbaar is.
 #
@@ -91,6 +92,9 @@ services:
     cap_add: [MKNOD]
     environment:
       aliasgroup1: http://integratielaag:3000
+      # Nextcloud op deze VPS (profiel "nextcloud"): documenten openen in Collabora.
+      # Een WOPI-host uit een aliasgroup mag Collabora ook inbedden (frame-ancestors).
+      aliasgroup2: https://cloud.${DOMEIN}
       server_name: office.${DOMEIN}
       dictionaries: nl en_US
       extra_params: >-
@@ -145,7 +149,76 @@ services:
     depends_on:
       beheer-migreer: { condition: service_completed_successfully }
 
+  # Nextcloud (profiel "nextcloud"): Bestanden op cloud.<domein>, met de app
+  # Office Assistent uit de broncode (oa-adapters/nextcloud-app) en, als
+  # Collabora aanstaat, documenten openen in Collabora. Een proefomgeving:
+  # voor echte documenten van een gemeente hoort Nextcloud op een eigen server
+  # (zie docs/ontwerp/samenwerken.md). Inrichten: nextcloud/voor-start.sh.
+  nextcloud-db:
+    image: postgres:16-alpine
+    profiles: ["nextcloud"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${NEXTCLOUD_DB_WACHTWOORD:-}
+    volumes:
+      - nextclouddb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextcloud -d nextcloud"]
+      interval: 5s
+      retries: 20
+
+  nextcloud-redis:
+    image: redis:7-alpine
+    profiles: ["nextcloud"]
+    restart: unless-stopped
+
+  nextcloud:
+    image: nextcloud:${NEXTCLOUD_VERSIE:-33-apache}
+    profiles: ["nextcloud"]
+    restart: unless-stopped
+    environment: &nextcloud-omgeving
+      POSTGRES_HOST: nextcloud-db
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: ${NEXTCLOUD_DB_WACHTWOORD:-}
+      REDIS_HOST: nextcloud-redis
+      NEXTCLOUD_ADMIN_USER: beheerder
+      NEXTCLOUD_ADMIN_PASSWORD: ${NEXTCLOUD_BEHEER_WACHTWOORD:-}
+      NEXTCLOUD_TRUSTED_DOMAINS: cloud.${DOMEIN}
+      TRUSTED_PROXIES: 172.16.0.0/12
+      OVERWRITEPROTOCOL: https
+      OVERWRITECLIURL: https://cloud.${DOMEIN}
+      PHP_MEMORY_LIMIT: 512M
+      PHP_UPLOAD_LIMIT: 2G
+      # Voor nextcloud/voor-start.sh: het adres van de assistent en van Collabora.
+      OA_BASIS: https://oa.${DOMEIN}
+      OA_COLLABORA_INTERN: ${COLLABORA_INTERN:-}
+      OA_COLLABORA_PUBLIEK: https://office.${DOMEIN}
+    volumes:
+      - nextcloud:/var/www/html
+      - ./bron/oa-adapters/nextcloud-app/officeassistent:/var/www/html/custom_apps/officeassistent:ro
+      - ./nextcloud/voor-start.sh:/docker-entrypoint-hooks.d/before-starting/oa.sh:ro
+    depends_on:
+      nextcloud-db: { condition: service_healthy }
+      nextcloud-redis: { condition: service_started }
+
+  # Achtergrondtaken van Nextcloud (elke 5 minuten).
+  nextcloud-cron:
+    image: nextcloud:${NEXTCLOUD_VERSIE:-33-apache}
+    profiles: ["nextcloud"]
+    restart: unless-stopped
+    entrypoint: /cron.sh
+    environment: *nextcloud-omgeving
+    volumes:
+      - nextcloud:/var/www/html
+      - ./bron/oa-adapters/nextcloud-app/officeassistent:/var/www/html/custom_apps/officeassistent:ro
+    depends_on: [nextcloud]
+
 volumes:
   caddydata:
   werkbestanden:
   beheerdb:
+  nextcloud:
+  nextclouddb:

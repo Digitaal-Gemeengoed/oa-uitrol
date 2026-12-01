@@ -1,5 +1,15 @@
 # Wijzigingen
 
+## 0.51.0 — 2026-12-01
+
+- **Nextcloud op VPS 1** (profiel `nextcloud`, `cloud.<domein>`): Nextcloud 33 met PostgreSQL, Redis en achtergrondtaken.
+  - De app Office Assistent komt rechtstreeks uit de broncode (`oa-adapters/nextcloud-app`). `nextcloud/voor-start.sh` zet haar bij elke start aan, met het adres van de assistent, en koppelt Collabora (richdocuments) als dat op VPS 1 draait.
+  - Collabora kent Nextcloud als tweede WOPI-host (`aliasgroup2`).
+  - Caddy geeft `cloud.<domein>` door.
+- **Aan bij het eerstvolgende `bijwerken.sh`** als VPS 1 minstens 4 GB geheugen heeft (`NEXTCLOUD=aan` in `.env`, met nieuwe wachtwoorden en `OA_SAMENWERK=https://cloud.<domein>`). Anders staat het uit, met een melding.
+  - Na installeren en bijwerken controleert het script het DNS-record `cloud.<domein>` en zegt het waar het beheerderswachtwoord staat.
+- **`INRICHTING.md`:** stap 8, *Nextcloud*.
+
 ## 0.50.0 — 2026-12-01
 
 - **Nextcloud:** de assistent als app in Bestanden (Nextcloud 33 en nieuwer). Een tabblad in de zijbalk met de panelen, een menu, tekentjes in de lijst en het menu in de desktopclient.

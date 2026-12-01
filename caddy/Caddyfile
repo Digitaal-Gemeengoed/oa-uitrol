@@ -42,6 +42,17 @@ office.{$DOMEIN} {
 	}
 }
 
+cloud.{$DOMEIN} {
+	# Nextcloud met de Office Assistent in Bestanden (profiel "nextcloud" in
+	# vps1-toegang.yml). Zonder dat profiel geeft dit adres 502; met het
+	# DNS-record cloud.<domein> erbij. Grote bestanden: geen limiet hier,
+	# Nextcloud zelf (PHP_UPLOAD_LIMIT) bepaalt het.
+	header Strict-Transport-Security "max-age=31536000"
+	redir /.well-known/carddav /remote.php/dav/ 301
+	redir /.well-known/caldav /remote.php/dav/ 301
+	reverse_proxy nextcloud:80
+}
+
 oa-admin.{$DOMEIN} {
 	# Het beheerportaal (oa-beheer). Alle beveiligingskoppen behalve HSTS zet
 	# het portaal zelf; het antwoordt alleen op deze hostnaam.

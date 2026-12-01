@@ -234,6 +234,7 @@ EOF
   Het beheerportaal instellen: INRICHTING.md stap 9, te beginnen met
       sudo $OA_UITROL/server/beheer.sh nood
 EOF
+    nextcloud_melding
     ;;
 esac
 echo

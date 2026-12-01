@@ -68,7 +68,7 @@ Maak bij je DNS-beheerder twee **A-records** die naar het IP-adres van **VPS 1**
 
 Allebei naar VPS 1, ook `id`: VPS 1 stuurt het verkeer voor het inloggen door naar Keycloak op VPS 3.
 
-Later komen er nog twee bij, ook naar VPS 1: `office.<domein>` voor Collabora Online (stap 8) en `oa-admin.<domein>` voor het beheerportaal (stap 9). Maak ze gerust nu al.
+Later komen er nog drie bij, ook naar VPS 1: `office.<domein>` voor Collabora Online (stap 8), `cloud.<domein>` voor Nextcloud (stap 8) en `oa-admin.<domein>` voor het beheerportaal (stap 9). Maak ze gerust nu al.
 
 ## 3. Elke VPS inrichten
 
@@ -269,6 +269,33 @@ Assistent in de browser openen**.
 Komt het menu **Office Assistent** niet tevoorschijn op Linux, installeer
 dan de Python-ondersteuning van LibreOffice:
 `sudo apt install libreoffice-script-provider-python` (Ubuntu en Debian).
+
+### Nextcloud (Bestanden, op VPS 1)
+
+VPS 1 draait ook een Nextcloud op `cloud.<domein>`, met de Office Assistent
+in Bestanden: een tabblad **Assistent** in de zijbalk, het menu **Office
+Assistent** en tekentjes achter de naam. Documenten openen daar in Collabora.
+Het is een proefomgeving: voor echte documenten van een gemeente hoort
+Nextcloud op een eigen server (zie `docs/ontwerp/samenwerken.md`).
+
+1. Maak een DNS-record `cloud.<domein>`, net als voor `office`: een A-record
+   naar het IP-adres van VPS 1, of een CNAME. `bijwerken.sh` zegt of het klopt.
+2. Nextcloud staat aan als VPS 1 minstens 4 GB geheugen heeft
+   (`NEXTCLOUD=aan` in `.env`; `bijwerken.sh` zet het de eerste keer). Kijk
+   na een paar dagen met `free -h` of er genoeg over is. Uitzetten:
+   `NEXTCLOUD=uit` en `bijwerken.sh`; de bestanden blijven bewaard.
+3. Log in op `https://cloud.<domein>` als `beheerder`. Het wachtwoord:
+   `sudo grep NEXTCLOUD_BEHEER_WACHTWOORD /opt/oa-uitrol/.env`.
+4. Maak in Nextcloud (**Accounts**) accounts voor de testers. Het inloggen
+   van Nextcloud is (nog) apart van dat van de assistent; in het tabblad
+   Assistent log je in zoals in de andere werkomgevingen.
+5. De app Office Assistent komt uit de broncode en wordt met `bijwerken.sh`
+   bijgewerkt; het adres van de assistent en de koppeling met Collabora zet
+   `nextcloud/voor-start.sh` bij elke start.
+
+Logboek: `sudo docker compose -f vps1-toegang.yml logs --tail 50 nextcloud`.
+Een `occ`-opdracht: `sudo docker compose -f vps1-toegang.yml exec -u www-data
+nextcloud php occ status`.
 
 ## 9. Het beheerportaal
 

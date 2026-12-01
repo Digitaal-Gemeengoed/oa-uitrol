@@ -119,11 +119,62 @@ vul_toegang_aan() {
   vul_env_aan "$1" COLLABORA_VERSIE "26.04.5.2.1"
   # Proef: extensies in Collabora (de assistent als extensie, /collabora-proef). Standaard aan.
   vul_env_aan "$1" COLLABORA_EXPERIMENTEEL "true"
-  if grep -q '^COMPOSE_PROFILES=' "$1"; then
-    grep -q '^COMPOSE_PROFILES=.*collabora' "$1" || sed -i 's/^COMPOSE_PROFILES=\(.*\)$/COMPOSE_PROFILES=\1,collabora/; s/^COMPOSE_PROFILES=,/COMPOSE_PROFILES=/' "$1"
-  else
-    vul_env_aan "$1" COMPOSE_PROFILES collabora
+  profiel_aan "$1" collabora
+  # Nextcloud (profiel "nextcloud", cloud.<domein>): Bestanden met de Office
+  # Assistent erin. Eén keer beslist: aan als de VPS genoeg geheugen heeft
+  # (NEXTCLOUD=aan in .env); uitzetten met NEXTCLOUD=uit.
+  local domein
+  domein="$(grep -m1 '^DOMEIN=' "$1" | cut -d= -f2)"
+  vul_env_aan "$1" NEXTCLOUD_VERSIE "33-apache"
+  vul_env_aan "$1" NEXTCLOUD_DB_WACHTWOORD "$(geheim 24)"
+  vul_env_aan "$1" NEXTCLOUD_BEHEER_WACHTWOORD "$(geheim 12)"
+  if ! grep -q '^NEXTCLOUD=' "$1"; then
+    if [ "$(geheugen_mb)" -ge 3800 ]; then
+      vul_env_aan "$1" NEXTCLOUD aan
+    else
+      vul_env_aan "$1" NEXTCLOUD uit
+      waarschuw "Nextcloud staat uit: deze VPS heeft $(geheugen_mb) MB geheugen; met Collabora en het beheerportaal is 4 GB het minimum. Toch aanzetten: NEXTCLOUD=aan in .env en bijwerken.sh."
+    fi
   fi
+  if grep -q '^NEXTCLOUD=aan' "$1"; then
+    profiel_aan "$1" nextcloud
+    # De assistent mag zich in deze Nextcloud tonen (frame-ancestors).
+    vul_env_aan "$1" OA_SAMENWERK "https://cloud.$domein"
+  else
+    profiel_uit "$1" nextcloud
+  fi
+}
+
+# Na installeren of bijwerken op VPS 1: waar Nextcloud staat en of de DNS klopt.
+nextcloud_melding() {
+  grep -q '^NEXTCLOUD=aan' .env 2>/dev/null || return 0
+  local domein ip gevonden
+  domein="$(grep -m1 '^DOMEIN=' .env | cut -d= -f2)"
+  ip="$(publiek_ip)"
+  gevonden="$(getent ahostsv4 "cloud.$domein" | awk 'NR==1{print $1}')"
+  if [ "$gevonden" = "$ip" ]; then
+    ok "cloud.$domein wijst naar deze server (Nextcloud)"
+  else
+    waarschuw "cloud.$domein wijst nog niet naar deze server. Nextcloud werkt pas als je dat DNS-record maakt (A-record of CNAME naar $ip). De rest werkt wel."
+  fi
+  echo "  Nextcloud: https://cloud.$domein  (beheerder; wachtwoord: sudo grep NEXTCLOUD_BEHEER_WACHTWOORD $OA_UITROL/.env)"
+  echo "  De eerste start duurt een paar minuten (installeren, app Office Assistent, koppeling met Collabora)."
+}
+
+# Het geheugen van deze VPS in MB.
+geheugen_mb() { awk '/^MemTotal:/{print int($2/1024)}' /proc/meminfo; }
+
+# Een profiel van docker compose aan of uit in .env (COMPOSE_PROFILES=a,b).
+profiel_aan() {
+  if grep -q '^COMPOSE_PROFILES=' "$1"; then
+    grep -Eq "^COMPOSE_PROFILES=(.*,)?$2(,.*)?$" "$1" || sed -i "s/^COMPOSE_PROFILES=\(.*\)$/COMPOSE_PROFILES=\1,$2/; s/^COMPOSE_PROFILES=,/COMPOSE_PROFILES=/" "$1"
+  else
+    vul_env_aan "$1" COMPOSE_PROFILES "$2"
+  fi
+}
+profiel_uit() {
+  grep -q '^COMPOSE_PROFILES=' "$1" || return 0
+  sed -i -E "s/^COMPOSE_PROFILES=(.*)$/COMPOSE_PROFILES=,\1,/; s/^(COMPOSE_PROFILES=.*),$2,/\1,/; s/^COMPOSE_PROFILES=,+/COMPOSE_PROFILES=/; s/^(COMPOSE_PROFILES=.*),+$/\1/" "$1"
 }
 
 # Nieuwe instellingen op VPS 2: omzetten naar PDF/A (Archiefregeling 2026, art. 2.9),

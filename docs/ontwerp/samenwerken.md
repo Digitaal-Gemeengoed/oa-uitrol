@@ -67,6 +67,17 @@ de pagina van de assistent (dezelfde als in Nemo en het Windows-venster)
   - Daarom een eigen eindpunt (`PUT /ocs/v2.php/apps/officeassistent/api/v1/metadata/{fileId}`): alleen `oa-afdruk` en `oa-kenmerken`, alleen geldige json, alleen voor wie het bestand mag wijzigen.
   - Lezen gaat wel via WebDAV, en zo ook de lijst (`nc:metadata-oa-…`, geregistreerd in een init-script vóór Bestanden de lijst ophaalt).
 
+## Een Nextcloud om te proberen (VPS 1)
+
+Voor de proefomgeving draait Nextcloud op VPS 1, op `cloud.<domein>` (profiel `nextcloud` in `vps1-toegang.yml`):
+
+- Doordat het hetzelfde domein is als `oa.<domein>`, werkt het inloggen in het tabblad met het cookie, zonder inlogvenster.
+- De app komt rechtstreeks uit de broncode.
+- Documenten openen in de Collabora die er al draait.
+- Het staat aan als VPS 1 minstens 4 GB geheugen heeft.
+
+Voor echte documenten van een gemeente hoort Nextcloud op een eigen server, of koppelt de assistent aan de Nextcloud die de gemeente al heeft (`OA_SAMENWERK`). Het inloggen in Nextcloud zelf is nog apart; inloggen via Keycloak (app user_oidc) is een volgende stap.
+
 ## Grenzen (Nextcloud)
 
 - **Geen extra kolommen.** Bestanden kent geen kolommen van apps in de gewone weergave. Wat in Nemo de kolommen Status en Lock zeggen, staat hier in de tekentjes en in de tooltip.
