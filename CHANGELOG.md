@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.43.0 — 2026-12-01
+
+- Werkplaats: oa-adapters 0.28.0 (verkenner 0.4.0: werkkopie en één upload per handeling op een netwerkschijf; een geweigerde upload wordt gemeld).
+- Ontwerp `docs/ontwerp/verkenner.md`: de werkkopie.
+
 ## 0.42.1 — 2026-12-01
 
 - Pagina **Office-programma's**, kaart **Verkenner**: bijwerken naar een nieuwe versie is opnieuw `./installeer.sh` starten; eerst verwijderen hoeft niet, instellingen en aanmelding blijven bewaard.
