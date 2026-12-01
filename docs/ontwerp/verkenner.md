@@ -1,0 +1,81 @@
+# Office Assistent — de assistent in de verkenner (ontwerp)
+
+*Prototype Digitaal GemeenGoed · 1 december 2026 · besluiten van Erik Hoekstra*
+
+## Vraag
+
+De panelen van de Office Assistent werken nu in een editor (Word, LibreOffice, Collabora), op het open document. De vraag is om de assistent ook in de verkenner te gebruiken, eerst in Nemo (Linux), later als webapp naast de Windows Verkenner.
+
+## Besloten (1 december 2026)
+
+- **Bestanden:** lokale bestanden, en stukken in het platform van de Office Assistent via een eigen **WebDAV-ingang** van dat platform (niet via de documentendienst van het netwerk: die heeft geen classificatie of bewaartermijn en is niet voor gemeentelijke stukken).
+- **Eerste functies:** eigenschappen en classificatie, en bestanden naar het platform brengen.
+- **Vormen in Nemo:** een assistentvenster naast Nemo, een tabblad in *Eigenschappen*, kenmerken in de bestandslijst (pictogrammen en kolommen) en een balk boven de bestandslijst.
+
+## Wat Nemo biedt
+
+Nemo (6.x) heeft een Python-uitbreiding (`nemo-python`). Een eigen zijbalk zoals in LibreOffice kent Nemo niet. Bruikbaar zijn:
+
+| Plek in Nemo | Voorziening in nemo-python | Wat de assistent er doet |
+|---|---|---|
+| Rechtermuismenu | `MenuProvider` | *Office Assistent* → Eigenschappen, Classificeren, Naar het platform; opent het assistentvenster voor de selectie |
+| Tabblad in *Eigenschappen* | `PropertyPageProvider` | Het paneel (webweergave) voor dat ene bestand |
+| Pictogrammen en kolommen | `InfoProvider`, `ColumnProvider` | Embleem *in het platform*, *vergrendeld*, *geanonimiseerd*; kolommen Status, Classificatie, Bewaren tot |
+| Balk boven de lijst | `LocationWidgetProvider` | Per map: hoeveel stukken al in het platform staan, en een knop naar de assistent |
+
+Het assistentvenster is een eigen programma (GTK met WebKitGTK, zoals de webweergave in de zijbalk van LibreOffice), los van Nemo, met hetzelfde React-paneel als in de editors. Dat model (een venster met het paneel en een lokale brug naar de bestanden) is later ook de vorm voor Windows, als webapp of klein programma naast de Verkenner.
+
+## Opbouw (fase A: Nemo, lokale bestanden)
+
+```
+Nemo ──(nemo-python: menu, tabblad, emblemen, kolommen, balk)──┐
+                                                               ▼
+                                   oa-verkenner (eigen proces, één per gebruiker)
+                                   ├─ assistentvenster (GTK + WebKitGTK, het paneel)
+                                   ├─ lokale brug (127.0.0.1, sleutel, zoals oa_brug)
+                                   └─ sessie bij de integratielaag (aanmelden zoals LibreOffice)
+                                                               │
+                                                               ▼
+                                   integratielaag ──► platform (objecten, classificatie)
+```
+
+- **Werkomgeving `verkenner`** (oa-adapters): een adapter voor één bestand. Inhoud: de tekst uit het bestand (docx, odt, pdf, txt; de brug haalt de tekst eruit). Eigenschappen: bij docx en odt in het bestand zelf (zoals in de editor), anders alleen in het platform. Bestand opleveren: de bytes. Geen tekst vervangen, geen anonimiseren in het document.
+- **Herkennen:** wat al in het platform staat, herkent de assistent aan de identificatie in het bestand (de afdruk in docx en odt, zoals nu) of, bij andere bestanden, aan een uitgebreid attribuut van het bestandssysteem (`user.oa.identificatie`). Zonder beide: aan de SHA-256 van de inhoud.
+- **Meerdere bestanden:** het venster toont de selectie als lijst; per bestand het gewone paneel, en *Alles naar het platform* voor de hele selectie (met één objecttype en classificatie voor allemaal, of per bestand).
+- **Emblemen en kolommen** komen uit een kleine cache in het oa-verkenner-proces (per bestand: identificatie, status, classificatie, bewaren tot), bijgewerkt bij openen van een map en na elke handeling. Nemo vraagt ze bij het tonen van een map; zonder sessie of verbinding blijven ze leeg, Nemo blijft snel.
+- **Installeren:** een `.deb`-pakket (of een script) met de Nemo-uitbreiding, het programma en de afhankelijkheden (`nemo-python`, `python3-gi`, `gir1.2-webkit2-4.1`).
+
+## Fase B: de WebDAV-ingang van het platform
+
+Het platform kent objecten met versies, metadata en classificatie, maar geen namen en mappen. Een WebDAV-ingang maakt daar een bestandssysteem van, per gemeente en per persoon:
+
+```
+davs://dav.<domein>/
+  Mijn stukken/                       wat jij hebt vastgelegd
+  Recent/                             gewijzigd in de afgelopen 30 dagen, waar je bij mag
+  Per objecttype/<objecttype>/
+  Per zaak/<zaaknummer>/              als het stuk aan een zaak is gekoppeld
+  Nieuw/                              hierheen kopiëren = naar het platform brengen
+```
+
+- **Namen:** `<titel> (<eerste 8 tekens van de identificatie>).<extensie>`, zodat twee stukken met dezelfde titel uit elkaar blijven.
+- **Lezen:** de nieuwste versie die je mag lezen, ontsleuteld door het platform. Met een te laag niveau (PPL) de geanonimiseerde versie, of het stuk is niet zichtbaar.
+- **Vergrendeld:** alleen lezen (PUT geeft 403); een wijziging gaat via een wijzigingsvoorstel in het paneel.
+- **Inloggen:** WebDAV-programma's (Nemo via gvfs, Windows, macOS) kennen alleen gebruikersnaam en wachtwoord. Daarom app-wachtwoorden, per apparaat aan te maken en in te trekken, alleen gehasht bewaard.
+- **Plaats:** een eigen kleine dienst (`oa-dav`) naast de integratielaag. Next.js kan WebDAV-methoden als PROPFIND en LOCK niet afhandelen.
+
+## Besloten voor de WebDAV-ingang (1 december 2026)
+
+1. **Een versie ontstaat alleen via de assistent.** Opslaan via WebDAV gaat naar een werkkopie in `oa-dav` (per persoon en stuk); een versie in het platform ontstaat pas met *Vastleggen* in het paneel. Een versie in het platform is vastgelegd en onveranderlijk (Archiefregeling: integriteit, metadata); tussentijds opslaan door een editor is dat niet. De werkkopie is zichtbaar in de verkenner (kenmerk *niet vastgelegd*) en in het paneel, zodat niemand denkt dat iets is vastgelegd terwijl het alleen is opgeslagen. Afgewogen: bij sluiten automatisch vastleggen (de sessiecache uit XENA Deel I, hoofdstuk 17) en elke opslag een versie.
+2. **App-wachtwoorden, 90 dagen geldig.** Per apparaat aan te maken na inloggen met de tweede factor, in te trekken, alleen voor WebDAV, alleen gehasht bewaard. Een app-wachtwoord omzeilt de authenticator; de korte geldigheid en het intrekken per apparaat beperken dat.
+3. **Mappen:** *Mijn stukken*, *Recent*, *Per objecttype* en *Per zaak*, plus *Nieuw* om stukken naar het platform te brengen.
+
+## Volgorde
+
+1. Fase A: oa-verkenner met het assistentvenster en het rechtermuismenu, de werkomgeving `verkenner` in het paneel, eigenschappen, classificatie en naar het platform voor lokale bestanden. Daarna het tabblad in *Eigenschappen*, de emblemen en kolommen, en de balk.
+2. Fase B: `oa-dav`, eerst lezen (bladeren, openen, kenmerken), dan schrijven naar de werkkopie, vastleggen via het paneel, `Nieuw/` en de app-wachtwoorden.
+3. Fase C: de webapp-vorm voor Windows.
+
+## Stand (1 december 2026)
+
+Fase A is gebouwd en lokaal getest (oa-adapters 0.25.0, oa-integratielaag 0.17.0, uitrol 0.40.0): in Nemo het menu, de vier kolommen, de emblemen, het tabblad in *Eigenschappen* en de balk; het assistentvenster met Overzicht, Metadateren, Classificeren en Hulp; meerdere bestanden in één keer naar het platform, met de afdruk in het bestand (docx) of in het attribuut (pdf), waarna Nemo de nieuwe stand toont. Nog niet beproefd: Nemo op een echte Linux Mint-werkplek met inloggen via Keycloak in het venster. Fase B en C zijn niet begonnen.

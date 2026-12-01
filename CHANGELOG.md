@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.40.0 — 2026-12-01
+
+- Pagina **Office-programma's**: kaart **Verkenner (Nemo, Linux)** met download, versie en installatiestappen, en een regel in de tabel *Wat werkt waar*.
+- Werkplaats: oa-adapters 0.25.0 (met oa-kern als afhankelijkheid), oa-paneel 0.24.2, oa-integratielaag 0.17.0.
+- Ontwerp: `docs/ontwerp/verkenner.md` (verkenner op Linux, de WebDAV-ingang `oa-dav` en de volgorde).
+
 ## 0.39.5 — 2026-11-26
 
 - `keycloak_gemeenten` (`bijwerken.sh` op VPS 3) maakt de rollen `medewerker`, `ppl-1`, `ppl-2` en `ppl-3` aan als ze ontbreken, met dezelfde omschrijving als in `keycloak/realm-gemeenten.json`. Een realm die is aangemaakt vóór de PPL-rollen had ze niet (alleen `keycloak-beheer.sh` maakte ze aan); daardoor had iedereen PPL 0 en konden de toestemmingen voor het beheerportaal niet worden gezet. Het niveau per medewerker zet de beheerder daarna in het portaal (pagina Medewerkers); er wordt niemand automatisch een niveau gegeven.
