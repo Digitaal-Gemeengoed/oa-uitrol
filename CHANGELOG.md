@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.52.0 — 2026-12-02
+
+- **Woo-dossiers, fase 1: behandeling, taken en termijnen** (ontwerp: `docs/ontwerp/woo.md`). In de assistent, module *Workflow*: een Woo-verzoek behandelen in een Woo-dossier, met de beslistermijn (vier weken, verdagen, opschorten, werkdagen), stappen en taken voor medewerkers en werkgroepen. In het beheerportaal het nieuwe onderdeel *Woo-verzoeken* om de termijnen te bewaken en werkgroepen te beheren. Werkplaats: oa-contract 0.17.0, opendop-mini 0.23.0, oa-services 0.7.4, oa-kern 0.17.0, oa-paneel 0.26.0, oa-adapters 0.36.0 (Nextcloud-app 0.1.1), oa-integratielaag 0.19.0; oa-beheer 0.23.0.
+- Bijwerken: eerst VPS 2 (platform, migratie 016), dan VPS 1 (integratielaag, beheerportaal met migratie 011). Geef daarna in het portaal een groep de rechten `woo.view` en `woo.manage`. In een eigen Nextcloud: de app opnieuw installeren (0.1.1).
+
 ## 0.51.2 — 2026-12-02
 
 - Office-pagina, kaart *Nextcloud*: link naar de installatiehandleiding voor de beheerder van een Nextcloud (oa-adapters 0.35.2; de handleiding zit ook in het archief). Bijwerken: `bijwerken.sh` op VPS 1.
