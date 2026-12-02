@@ -6,6 +6,11 @@
 set -u
 occ() { php /var/www/html/occ "$@"; }
 
+# Een nieuwe versie van de app (uit de broncode, zie vps1-toegang.yml): Nextcloud
+# vraagt dan om "occ upgrade" en toont tot die tijd alleen een updatepagina.
+if occ status --output=json 2>/dev/null | grep -q '"needsDbUpgrade":true'; then
+  occ upgrade --no-interaction >/dev/null && echo "Nextcloud: bijgewerkt (nieuwe app-versie)" || echo "Nextcloud: occ upgrade lukte niet"
+fi
 occ app:enable officeassistent >/dev/null && echo "Office Assistent: aan" || echo "Office Assistent: aanzetten lukte niet"
 [ -n "${OA_BASIS:-}" ] && occ config:app:set officeassistent basis --value="$OA_BASIS" >/dev/null
 

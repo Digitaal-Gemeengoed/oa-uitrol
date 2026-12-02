@@ -145,6 +145,30 @@ vul_toegang_aan() {
   fi
 }
 
+# Na bijwerken op VPS 1: de app Office Assistent komt uit de broncode (bind mount),
+# dus een nieuwe versie staat er meteen. Nextcloud vraagt dan om "occ upgrade" (anders
+# ziet iedereen alleen een updatepagina); de container herstart niet als alleen de app
+# veranderde, dus doen we het hier. Nog niet geïnstalleerd (eerste start): de hook doet het.
+nextcloud_app_bijwerken() {
+  grep -q '^NEXTCLOUD=aan' .env 2>/dev/null || return 0
+  local status versie poging
+  occ() { docker compose -f "$1" --env-file .env exec -T -u www-data nextcloud php occ "${@:2}"; }
+  for poging in 1 2 3 4 5 6; do
+    status="$(occ "$1" status --output=json 2>/dev/null)" && break
+    sleep 10
+  done
+  if ! printf '%s' "$status" | grep -q '"installed":true'; then
+    ok "Nextcloud start nog (eerste keer installeren); de app komt er bij het starten in"
+    return 0
+  fi
+  if printf '%s' "$status" | grep -q '"needsDbUpgrade":true'; then
+    if occ "$1" upgrade --no-interaction >/dev/null 2>&1; then ok "Nextcloud bijgewerkt voor de nieuwe app-versie"; else waarschuw "occ upgrade in Nextcloud lukte niet; kijk met: sudo docker compose -f $1 exec -u www-data nextcloud php occ upgrade"; fi
+  fi
+  occ "$1" app:enable officeassistent >/dev/null 2>&1 || true
+  versie="$(occ "$1" app:list --output=json 2>/dev/null | grep -o '"officeassistent":"[^"]*"' | head -1 | cut -d'"' -f4)"
+  [ -n "$versie" ] && ok "Office Assistent in Nextcloud: $versie" || waarschuw "De app Office Assistent staat niet aan in Nextcloud"
+}
+
 # Na installeren of bijwerken op VPS 1: waar Nextcloud staat en of de DNS klopt.
 nextcloud_melding() {
   grep -q '^NEXTCLOUD=aan' .env 2>/dev/null || return 0

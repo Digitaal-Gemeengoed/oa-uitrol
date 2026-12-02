@@ -67,6 +67,7 @@ if [ "$ROL" = toegang ]; then
   docker compose -f "$COMPOSE" --env-file .env exec -T proxy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 \
     && ok "Caddy herladen" || waarschuw "Caddy herladen lukte niet; kijk met: sudo docker compose -f $COMPOSE logs proxy"
 fi
+[ "$ROL" = toegang ] && nextcloud_app_bijwerken "$COMPOSE"
 [ "$ROL" = toegang ] && nextcloud_melding
 if [ "$ROL" = diensten ]; then
   THEMA_NU="$(git rev-parse -q --verify HEAD:keycloak-thema 2>/dev/null || echo geen)"

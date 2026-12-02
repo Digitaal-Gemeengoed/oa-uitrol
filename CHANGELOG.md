@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.55.1 — 2026-12-02
+
+- Nextcloud op VPS 1: de app Office Assistent komt al uit de broncode (een bind mount), zodat elke `bijwerken.sh` de nieuwe code meteen in Nextcloud zet.
+  - Nieuw: na een nieuwe app-versie (zoals 0.1.1 en 0.1.2) draait `bijwerken.sh` nu zelf `occ upgrade`. Zonder die stap zag iedereen alleen de updatepagina van Nextcloud, omdat de container niet herstart als alleen de app verandert.
+  - De starthook (`nextcloud/voor-start.sh`) doet hetzelfde bij elke start.
+  - `bijwerken.sh` meldt welke versie van de app draait.
+
 ## 0.55.0 — 2026-12-02
 
 - **Zoekindex aan op VPS 2.** `bijwerken.sh` (en `installeer.sh`) zet OpenSearch één keer aan (`ZOEKINDEX=opensearch`, profiel `zoeken`, `ZOEKINDEX_GEKOZEN=ja`), als VPS 2 minstens ~3,5 GB geheugen heeft.
