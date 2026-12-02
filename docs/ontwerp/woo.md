@@ -8,7 +8,7 @@ Een Woo-verzoek wordt behandeld in een dossier. In de verkenner van de assistent
 
 ## Besloten (2 december 2026)
 
-1. **Drie fasen.** Eerst de *behandeling, taken en termijnen* (fase 1, gebouwd). Dan *metadateren en anonimiseren in batch* (fase 2). Dan *zoeken en toevoegen* (fase 3).
+1. **Drie fasen.** Eerst de *behandeling, taken en termijnen* (fase 1). Dan *metadateren en anonimiseren in batch* (fase 2). Dan *zoeken en toevoegen* (fase 3). Alle drie zijn gebouwd.
 2. **Een behandeling hoort bij een dossier.** Een *procedure* (nu alleen `woo-verzoek`) hoort bij een dossier van de bijbehorende soort (`Woo-dossier`, al een waarde van *Soort dossier*). Per dossier loopt er één tegelijk. De soorten procedure staan in het contract (`PROCEDURES`), elk met de eigen stappen, taaksoorten en soort dossier. Een nieuwe soort, zoals een bezwaarschrift, is een nieuwe regel daar, niet een nieuw model.
 3. **De termijn rekent het contract uit, voor iedereen gelijk** (`wooTermijn`). Het paneel, het platform en het portaal tonen hetzelfde.
    - De beslistermijn is vier weken, vanaf de dag na ontvangst (Woo art. 4.4 lid 1).
@@ -22,7 +22,7 @@ Een Woo-verzoek wordt behandeld in een dossier. In de verkenner van de assistent
 7. **Het logboek van de behandeling staat apart** van de gebeurtenissen van het dossier. Een taak toewijzen is geen nieuwe versie van het dossier. De keten van gebeurtenissen van een stuk blijft zo over het stuk gaan.
 8. **Geen gegevens van de verzoeker in het platform.** De behandeling kent een kenmerk (het zaaknummer) en een onderwerp. Wie het verzoek deed, staat in het zaaksysteem. Daar komt later de koppeling (fase 2 of later), op het kenmerk.
 9. **Rechten.** In het platform zijn de behandeling en de taken zichtbaar voor de hele gemeente, zoals zakelijke stukken. Wijzigen mag de coördinator, de behandelaar, wie de behandeling startte en informatiebeheer (rol beheerder). In het portaal geeft `woo.view` het overzicht, `woo.manage` het beheer van werkgroepen en de instelling, en het afronden.
-10. **Toestemming van de eigenaar** is een instelling per gemeente (*standaard uit*): `wooToestemmingEigenaar`. Ze gaat werken in fase 3. Komt een stuk van een ander in een Woo-dossier, dan krijgt de maker een taak *Toestemming eigenaar*. Bij bezwaar beslist de behandelaar. Een bezwaar houdt het stuk niet tegen, want de Woo vraagt alle informatie over het onderwerp.
+10. **Toestemming van de eigenaar** is een instelling per gemeente (*standaard uit*): `wooToestemmingEigenaar`. Zie fase 3. Komt een stuk van een ander in een Woo-dossier, dan krijgt de maker een taak *Toestemming eigenaar*. Bij bezwaar beslist de behandelaar. Een bezwaar houdt het stuk niet tegen, want de Woo vraagt alle informatie over het onderwerp.
 
 ## Wat er gebeurt (fase 1)
 
@@ -80,12 +80,63 @@ In het beheerportaal toont *Woo-verzoeken* per verzoek de stukken met hun beoord
   - `GET /procedures/:id/inventaris?formaat=csv|html`.
 - De diensten accepteren per treffer een eigen label (de plaatshouder met de grond).
 
-## Fase 3: zoeken en toevoegen
+## Fase 3: zoeken en opnemen (gebouwd, 2 december 2026)
 
-- **Zoeken in de verkenner** volgens de mockup in de XENA-demo: één zoekveld en filters op bron, soort, periode en classificatie, met de treffers als lijst (module *Objecten*). Vanuit de treffers voeg je stukken toe aan het Woo-dossier.
-- **Bronnen.** Eerst de zoekindex van het platform (die gebruikt al OpenSearch) en de eigen schijven van de verkenner (WebDAV, lokaal). Later Nextcloud en andere systemen.
-- **Centrale zoekindex van de gemeente.** Het zoeken gaat via één koppelvlak in de integratielaag (`zoek(vraag, filters) → treffers`) met adapters per bron. Een gemeente met een centrale index, zoals **Apache OpenSearch** of **Apache Solr**, sluit die aan als adapter: de index levert treffers met een verwijzing naar de bron. De assistent toont en voegt toe. De rechten blijven die van de bron: de assistent haalt een stuk op als de medewerker zelf.
-- **Toestemming van de eigenaar** (de instelling hierboven): bij toevoegen van een stuk van een ander, de taak *Toestemming eigenaar*.
+Zoals de zoekpagina in de XENA-demo: zoeken om te bewerken of voor een Woo-verzoek, met een vaste zoektaal, filters en voorstellen, en het opnemen van stukken in het Woo-dossier.
+
+### Besloten
+
+18. **Een Woo-dossier bevat verwijzingen naar een vaste versie, geen kopieën.** Een stuk dat elders staat (in zijn eigen dossier of zaak) blijft daar: het Woo-dossier verwijst naar de versie die het had bij opnemen. Dat sluit aan bij de demo, en bij de archiefregel dat een stuk bij zijn eigen dossier of zaak hoort (met de classificatie daarvan). Komt er later een nieuwere versie, dan blijft de vastgezette versie de beoordeelde; de lijst meldt *nieuwere versie*.
+19. **Vastgezet zolang het verzoek loopt.** Een stuk in een lopend Woo-verzoek (in het dossier, of via een verwijzing) wordt niet vernietigd of onleesbaar gemaakt. Het staat ook niet op een vernietigingslijst. Het platform toetst dat bij elke vernietiging. Een legal hold per versie in de objectopslag is een latere stap.
+20. **Waar gezocht wordt.**
+    - **Het register**, altijd. Daarin wordt gezocht op naam, kenmerken en identificatie, en via de zoekindex (OpenSearch) ook op de inhoud. Staat de index uit, dan zoekt het register op naam en kenmerken; dat staat er dan ook bij. Een versleuteld stuk staat met zijn inhoud niet in de index en wordt gevonden op naam of kenmerken.
+    - **De eigen schijven**, op naam. In de verkenner (Nemo, Windows) zijn dat de eigen map en de gekoppelde schijven (gvfs, SMB, WebDAV; op Windows de stations). Het zoeken is begrensd in tijd en aantal, omdat een netwerkschijf groot en traag kan zijn. In Nextcloud zijn het de bestanden van de medewerker, via WebDAV SEARCH (de zoekfunctie van Nextcloud), alleen wat hij mag zien.
+    - **Een centrale zoekindex van de gemeente**: Apache OpenSearch of Apache Solr, ingericht met `OA_ZOEKBRONNEN` (in de integratielaag), met een veldtoewijzing per bron.
+21. **De index is nooit de bron van waarheid (OA-ADR-007), ook niet de centrale.**
+    - Een treffer met een identificatie van het register wordt daar bevestigd, met de rechten van de medewerker; wat het register niet bevestigt, valt weg.
+    - Een treffer zonder identificatie toont de assistent alleen als de gemeente dat per bron aanzet (`ookZonderIdentificatie`), voor een index met alleen openbare stukken of een die zelf op rechten filtert.
+    - Fragmenten worden ontsmet: alleen `<mark>` blijft over.
+    - Een bron die niet antwoordt, houdt de rest niet tegen.
+22. **De zoektaal** is die van de demo: woorden (allemaal), `"een zin"`, `-uitsluiten`, en velden `naam:`, `door:`, `soort:` (formaat) en `dossier:`. Bij een zoekindex gaan alleen de woorden naar de index; velden en uitsluitingen past het register toe.
+23. **Persoonlijk valt erbuiten.** Om te bewerken vind je je eigen persoonlijke stukken (op wat het register ervan weet), nooit die van een ander. Voor een Woo-verzoek vind je alleen zakelijke stukken, zoals de demo zegt: een werkdocument hoort daarom niet op de persoonlijke schijf.
+24. **Toestemming van de eigenaar** (instelling, standaard uit).
+    - Neemt iemand een stuk van een ander op, dan krijgt de maker een taak *Toestemming* en wacht het stuk.
+    - Alleen de eigenaar zelf geeft akkoord of maakt bezwaar. Bij akkoord is het stuk opgenomen.
+    - Bij bezwaar beslist de coördinator of de behandelaar. Neemt die het stuk toch op, dan moet dat met een reden, en die komt in het logboek. Een bezwaar houdt het stuk niet tegen: de Woo vraagt alle informatie over het onderwerp.
+25. **De zoekslag** legt vast hoe er is gezocht: de zoekvraag, de filters, waar gezocht is, het aantal resultaten en hoeveel er werd toegevoegd. Zo is later te verantwoorden dat de zoektocht volledig was. De zoekslagen staan in het logboek, in het portaal en onderaan de inventarislijst. Een voorgestelde zoekterm die al in een zoekslag zat, krijgt een vinkje.
+
+### Wat er gebeurt
+
+De module **Zoeken** staat in de editors, in de verkenner en in Nextcloud.
+
+- **Om te bewerken:** het zoekveld (met de zoektaal), de bronnen, de resultaten uit het register, van de schijven en uit de centrale index, verfijnen met aantallen per waarde, en sorteren op relevantie, laatst gewijzigd of naam.
+- **Voor een Woo-verzoek:**
+  - bovenaan *Van jou verwacht*: verzoeken om toestemming, met Akkoord of Bezwaar;
+  - het Woo-dossier met de beslistermijn en de resterende dagen;
+  - voorstellen uit het onderwerp (*Zoektermen bij dit dossier*);
+  - per resultaat:
+    - *Toevoegen aan dossier*, of de stand (in het dossier, opgenomen met de vastgezette versie, wacht op de eigenaar, bezwaar);
+    - bij bezwaar *Toch opnemen* met een reden;
+    - *Uit dossier halen*;
+  - *Alle resultaten toevoegen*;
+  - *Zoekslag vastleggen*;
+  - het tabblad **Inventaris**: de stukken (in het dossier of via een verwijzing, met versie), wat bij de eigenaar ligt, en de zoekslagen.
+
+Een bestand op een schijf dat nog niet in het platform staat, leg je eerst vast (*Toon in map*, dan Metadateren). Daarna voeg je het toe.
+
+### Platform en integratielaag
+
+- **Migratie 018:** `woo_verwijzingen` (de vastgezette versie, de status, de eigenaar en zijn taak) en `woo_zoekslagen`.
+- **Routes van het platform:**
+  - `POST /procedures/:id/verwijzingen`;
+  - `POST …/verwijzingen/:object/intrekken` en `…/opnemen` (met een reden);
+  - `GET` en `POST /procedures/:id/zoekslagen`.
+- **`GET /zoeken`** kent nu het doel (bewerken of woo), de behandeling, filters (formaat, classificatie, bescherming, vertrouwelijkheid, informatiecategorie) en sorteren. Per treffer staan erbij: de map, het dossier of de zaak, laatst gewijzigd en door wie, de bescherming (legal hold, onder bewaartermijn, vastgezet voor Woo, versleuteld) en de stand bij de behandeling. Het antwoord heeft facetten.
+- **De integratielaag:**
+  - `GET /api/lees/zoeken/centraal` (OpenSearch en Solr, `OA_ZOEKBRONNEN`);
+  - doorgeven van de nieuwe routes.
+- **Brug van de verkenner:** `GET /zoek?woord=…&niet=…`.
+- **Nextcloud-app:** zoeken via WebDAV SEARCH.
 
 ## Stand (2 december 2026)
 
@@ -104,9 +155,21 @@ In de browser is de hele weg doorlopen via de Nextcloud-app, met een dossier van
 
 Lokaal stond er voor de herkenning een eenvoudige vervanger van OpenAnonymiser in; op de servers draait het echte model.
 
+**Fase 3** (zoeken en opnemen) is gebouwd en getest. Versies: oa-contract 0.19.0, opendop-mini 0.25.0 (migratie 018), oa-kern 0.19.0, oa-paneel 0.28.0, oa-adapters 0.38.0 (verkenner, Nextcloud-app 0.1.2), oa-integratielaag 0.21.0 en oa-beheer 0.25.0. Aantallen tests: platform 104, contract 41, integratielaag 12, de brug van de verkenner 3 nieuw.
+
+In de browser is de hele weg doorlopen via de Nextcloud-app:
+- zoeken om te bewerken en voor een Woo-verzoek, in het register en in Nextcloud;
+- een voorgestelde zoekterm, verfijnen, en een stuk van elders opnemen (versie vastgezet, het stuk blijft in zijn projectdossier);
+- de zoekslag vastleggen en de inventaris bekijken;
+- toestemming: akkoord gegeven bij *Van jou verwacht*; een ander maakte bezwaar en het stuk is toch opgenomen, met een reden;
+- de centrale index, met een nagebootste OpenSearch: een treffer uit het register herkend als al opgenomen, het fragment ontsmet.
+
+Niet getest: het zoeken op de schijven in een echte Nemo of Windows Verkenner (wel de brug met unittests), en een echte OpenSearch of Solr van een gemeente.
+
 Open:
 - koppeling met het zaaksysteem (de verzoeker, het besluit terug), op het kenmerk;
+- legal hold per versie in de objectopslag (S3 Object Lock) voor vastgezette versies;
+- zoeken in de inhoud op de schijven (nu op naam), en meer bronnen (SharePoint, Teams);
 - meldingen bij een naderende termijn (mail of melding in Nextcloud);
 - lakken in de PDF zelf, met behoud van de opmaak;
-- openbaarmaken: de bevestigde gelakte versies en de inventarislijst als pakket voor het besluit en voor de publicatie (bijvoorbeeld op open.overheid.nl);
-- fase 3.
+- openbaarmaken: de bevestigde gelakte versies en de inventarislijst als pakket voor het besluit en voor de publicatie (bijvoorbeeld op open.overheid.nl).

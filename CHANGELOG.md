@@ -1,5 +1,17 @@
 # Wijzigingen
 
+## 0.54.0 — 2026-12-02
+
+- **Woo-dossiers, fase 3: zoeken en opnemen** (ontwerp: `docs/ontwerp/woo.md`). Nieuwe module *Zoeken*, zoals de zoekpagina in de XENA-demo:
+  - om te bewerken of voor een Woo-verzoek;
+  - in het register (ook zonder zoekindex, op naam en kenmerken), op de eigen schijven of in Nextcloud, en in een centrale zoekindex (OpenSearch, Solr);
+  - een Woo-dossier krijgt verwijzingen naar een vaste versie (het stuk blijft waar het is, en wordt niet vernietigd zolang het verzoek loopt);
+  - toestemming van de eigenaar, en de zoekslag vastleggen.
+  Werkplaats: oa-contract 0.19.0, oa-services 0.8.1, opendop-mini 0.25.0, oa-kern 0.19.0, oa-paneel 0.28.0, oa-adapters 0.38.0 (Nemo 0.9.0, Windows 0.2.0, Nextcloud-app 0.1.2), oa-integratielaag 0.21.0; oa-beheer 0.25.0.
+- Nieuwe instelling `OA_ZOEKBRONNEN` (VPS 1, optioneel): de centrale zoekindex van de gemeente; zie `voorbeeld.env`.
+- Office-pagina: Woo in Workflow en Zoeken beschreven.
+- Bijwerken: eerst VPS 2 (platform met migratie 018), dan VPS 1. De verkenner en de Nextcloud-app opnieuw installeren voor het zoeken op de schijven.
+
 ## 0.53.0 — 2026-12-02
 
 - **Woo-dossiers, fase 2: metadata en lakken in batch** (ontwerp: `docs/ontwerp/woo.md`). In de module *Workflow* bij een Woo-verzoek:

@@ -64,6 +64,9 @@ services:
       OA_BASIS_URL: https://oa.${DOMEIN}
       # Nextcloud (en straks SharePoint) die de assistent in een iframe mogen tonen; leeg = geen.
       OA_SAMENWERK: ${OA_SAMENWERK:-}
+      # Een centrale zoekindex van de gemeente (OpenSearch, Solr); leeg = alleen het register en de schijven.
+      OA_ZOEKBRONNEN: ${OA_ZOEKBRONNEN:-}
+      ZOEK_WACHTWOORD: ${ZOEK_WACHTWOORD:-}
       OIDC_ISSUER: https://id.${DOMEIN}/realms/gemeenten
       OIDC_CLIENT_ID: oa-integratielaag
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?}
