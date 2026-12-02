@@ -50,7 +50,17 @@ elif [ -s "$OA_UITROL/.env" ]; then
   meld "Office Assistent"
   ( cd "$OA_UITROL" && docker compose -f "$(compose_bestand "$ROL")" --env-file .env ps --format '  {{.Service}}: {{.Status}}' )
   case "$ROL" in
-    platform) curl -fsS --max-time 5 "http://$(wg_ip platform):4100/gezondheid" | jq -r '"  platform: opslag \(.opslag), sleutels \(.sleutelbeheer), zoeken \(.zoekindex)"' || waarschuw "platform antwoordt niet" ;;
+    platform)
+      curl -fsS --max-time 5 "http://$(wg_ip platform):4100/gezondheid" | jq -r '"  platform: opslag \(.opslag), sleutels \(.sleutelbeheer), zoeken \(.zoekindex)"' || waarschuw "platform antwoordt niet"
+      if grep -q '^ZOEKINDEX=opensearch' "$OA_UITROL/.env"; then
+        # Hoe ver de worker is met (her)indexeren: wat in de index afwijkt van het register.
+        n="$(cd "$OA_UITROL" && docker compose -f vps2-platform.yml --env-file .env exec -T postgres psql -U beheer -d oa -Atc "SELECT count(*) FROM objecten WHERE geindexeerd IS DISTINCT FROM laatste_volgnummer" 2>/dev/null)"
+        case "$n" in
+          0) ok "zoekindex bij" ;;
+          ''|*[!0-9]*) waarschuw "stand van de zoekindex onbekend" ;;
+          *) echo "  zoekindex: nog $n object(en) te indexeren (de worker doet dat op de achtergrond)" ;;
+        esac
+      fi ;;
     diensten)
       cd "$OA_UITROL" || exit 1
       if docker compose -f vps3-diensten.yml --env-file .env exec -T sleutelbeheer bao status 2>/dev/null | grep -q 'Sealed *false'; then

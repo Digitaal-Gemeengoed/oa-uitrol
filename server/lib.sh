@@ -179,7 +179,42 @@ profiel_uit() {
 
 # Nieuwe instellingen op VPS 2: omzetten naar PDF/A (Archiefregeling 2026, art. 2.9),
 # standaard aan. Uitzetten: OMZETTER_URL= (leeg) en "omzetten" uit COMPOSE_PROFILES.
+#
+# De zoekindex (OpenSearch, OA-ADR-007): één keer beslist, zoals Nextcloud op VPS 1.
+# Aan als de VPS genoeg geheugen heeft (ZOEKINDEX=opensearch, ZOEKINDEX_GEKOZEN=ja);
+# het geheugen van OpenSearch past bij de VPS. De worker vult de index daarna vanzelf
+# (ook met wat er al was) en houdt haar bij. Uitzetten: ZOEKINDEX=uit en bijwerken.sh.
 vul_platform_aan() {
+  if ! grep -q '^ZOEKINDEX_GEKOZEN=' "$1"; then
+    local mb
+    mb="$(geheugen_mb)"
+    if [ "$mb" -ge 7500 ]; then
+      zet_env "$1" OPENSEARCH_GEHEUGEN 2g
+    elif [ "$mb" -ge 5500 ]; then
+      zet_env "$1" OPENSEARCH_GEHEUGEN 1g
+    elif [ "$mb" -ge 3500 ]; then
+      zet_env "$1" OPENSEARCH_GEHEUGEN 512m
+    fi
+    if [ "$mb" -ge 3500 ]; then
+      zet_env "$1" ZOEKINDEX opensearch
+      ok "Zoekindex aan (OpenSearch, $(grep -m1 '^OPENSEARCH_GEHEUGEN=' "$1" | cut -d= -f2) geheugen); de worker vult haar op de achtergrond"
+    else
+      waarschuw "Zoekindex blijft uit: deze VPS heeft $mb MB geheugen; met PostgreSQL, opslag en PDF/A is 4 GB het minimum. Toch aanzetten: ZOEKINDEX=opensearch en OPENSEARCH_GEHEUGEN=512m in .env, dan bijwerken.sh."
+    fi
+    zet_env "$1" ZOEKINDEX_GEKOZEN ja
+  fi
+  if grep -q '^ZOEKINDEX=opensearch' "$1"; then
+    profiel_aan "$1" zoeken
+    vul_env_aan "$1" OPENSEARCH_VERSIE 3.8.0
+    vul_env_aan "$1" OPENSEARCH_GEHEUGEN 1g
+    # OpenSearch vraagt vm.max_map_count ≥ 262144 (inrichten.sh zet dat; voor oudere servers hier ook).
+    if [ "$(cat /proc/sys/vm/max_map_count 2>/dev/null || echo 0)" -lt 262144 ]; then
+      grep -qs '^vm.max_map_count' /etc/sysctl.d/90-oa.conf || echo 'vm.max_map_count = 262144' >> /etc/sysctl.d/90-oa.conf
+      sysctl -q -w vm.max_map_count=262144 || waarschuw "vm.max_map_count kon niet worden gezet; OpenSearch start dan mogelijk niet"
+    fi
+  else
+    profiel_uit "$1" zoeken
+  fi
   vul_env_aan "$1" GOTENBERG_VERSIE 8
   if ! grep -q '^OMZETTER_URL=' "$1"; then
     vul_env_aan "$1" OMZETTER_URL "http://omzetter:3000"

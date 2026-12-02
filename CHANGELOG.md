@@ -1,5 +1,14 @@
 # Wijzigingen
 
+## 0.55.0 — 2026-12-02
+
+- **Zoekindex aan op VPS 2.** `bijwerken.sh` (en `installeer.sh`) zet OpenSearch één keer aan (`ZOEKINDEX=opensearch`, profiel `zoeken`, `ZOEKINDEX_GEKOZEN=ja`), als VPS 2 minstens ~3,5 GB geheugen heeft.
+  - Het geheugen van OpenSearch past bij de VPS: 512m vanaf 4 GB, 1g vanaf 6 GB, 2g vanaf 8 GB.
+  - Ook `vm.max_map_count` wordt nagekeken.
+  - Uitzetten: `ZOEKINDEX=uit` in `.env`, dan `bijwerken.sh`.
+- **Herindexeren gaat vanzelf** (opendop-mini 0.26.0, migratie 019). De worker vult de index met alles wat er al was en houdt haar bij. Raakt ze leeg, dan vult hij haar opnieuw. `controleer.sh` toont op VPS 2 hoeveel er nog te indexeren is.
+- Bijwerken: `bijwerken.sh` op VPS 2. De eerste keer haalt die het OpenSearch-image op; daarna loopt het vullen op de achtergrond, en zoeken op naam en kenmerken werkt intussen gewoon.
+
 ## 0.54.0 — 2026-12-02
 
 - **Woo-dossiers, fase 3: zoeken en opnemen** (ontwerp: `docs/ontwerp/woo.md`). Nieuwe module *Zoeken*, zoals de zoekpagina in de XENA-demo:
