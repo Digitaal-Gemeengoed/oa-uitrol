@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.51.1 — 2026-12-02
+
+- Classificeren (paneel en het voorbeeld in het beheerportaal): zolang er geen klasse gekozen is, staat er welke attributen er na de keuze komen. Werkplaats: oa-paneel 0.25.1, oa-adapters 0.35.1; oa-beheer 0.22.1. Bijwerken: `bijwerken.sh` op VPS 1.
+
 ## 0.51.0 — 2026-12-01
 
 - **Nextcloud op VPS 1** (profiel `nextcloud`, `cloud.<domein>`): Nextcloud 33 met PostgreSQL, Redis en achtergrondtaken.
