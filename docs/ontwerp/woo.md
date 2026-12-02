@@ -41,13 +41,44 @@ Een Woo-verzoek wordt behandeld in een dossier. In de verkenner van de assistent
 
 De module *Workflow* staat in de editors, in de verkenner en in de Nextcloud-app (ook als menu-item *Office Assistent → Workflow*). Bovenaan staat altijd *Van jou verwacht*: je open taken, ook die van je werkgroepen. Daaronder volgt de behandeling van het dossier waar het stuk in zit, of de taken bij dit ene stuk.
 
-## Fase 2: metadateren en anonimiseren in batch
+## Fase 2: metadateren en lakken in batch (gebouwd, 2 december 2026)
 
-- **Batch over het dossier.** In de verkenner, op een Woo-dossier: *alle stukken metadateren* (de ontbrekende verplichte velden, met voorstellen) en *alle stukken anonimiseren*. Per stuk ontstaat een concept met plaatshouders, zoals nu. Het werk loopt als taken (*metadateren*, *anonimiseren*) die je over medewerkers kunt verdelen.
-- **PDF.** Een PDF wordt gelezen met pdf.js. Het concept toont de passages op de pagina. Openbaarmaking gebeurt als PDF/A met zwarte vlakken en de grond erin. De tekstlaag eronder wordt echt verwijderd, niet alleen bedekt.
-- **Per passage de weigeringsgrond.** Een gelakte passage krijgt een Woo-grond (art. 5.1 lid 1 en 2, 5.2), bijvoorbeeld *5.1.2.e persoonlijke levenssfeer*. De grond staat in het register van de anonimisering naast de soort persoonsgegeven. Voorstellen komen uit de soort: een naam of BSN geeft 5.1.2.e.
-- **Bevestigen.** Het concept wordt pas definitief na een taak *anonimisering bevestigen* voor de behandelaar (of de coördinator). Wie anonimiseerde, mag niet zelf bevestigen.
-- **Inventarislijst.** Uit het dossier volgt de lijst die bij het besluit hoort. Per stuk: nummer, titel, datum, beoordeling (*openbaar*, *deels openbaar*, *niet openbaar*, *reeds openbaar*) en de toegepaste gronden. Uitvoer als PDF/A en als CSV, en als bijlage in het dossier vastgelegd.
+### Besloten
+
+11. **Het stuk zelf blijft ongemoeid.** Wat openbaar wordt gemaakt, is de *geanonimiseerde weergave* van de beoordeelde versie. Die bestond al: een afgeleide html naast de versie, met een PDF/A ervan. Het origineel is archiefbescheid en verandert niet door een Woo-verzoek. Dat is het verschil met het anonimiseren in de editor, waar de geanonimiseerde versie de nieuwe versie van het stuk wordt (en het origineel alleen nog voor PPL 3 leesbaar is).
+12. **Plaatshouders, nu met de grond per passage.** Een gelakte passage wordt `[PERSOON 1 · 5.1.2.e]`: dezelfde waarde krijgt in een stuk dezelfde plaatshouder, en de weigeringsgrond staat erbij, zoals in Woo-besluiten gebruikelijk. De plaatshouders zijn per stuk genummerd op volgorde. De oorspronkelijke waarden gaan nergens heen: alleen het paneel ziet ze zolang de beoordeling open staat. Bij de Woo hoeft er geen register met versleutelde waarden bij, want het origineel blijft bewaard.
+13. **Voorstellen per soort, de behandelaar beslist.** Een naam, een adres, een telefoonnummer of een e-mailadres krijgt 5.1.2.e (persoonlijke levenssfeer). Een BSN, een documentnummer of een rijbewijsnummer krijgt 5.1.1.e (identificatienummers). Gezondheid, religie, etniciteit, biometrie en strafrechtelijke gegevens krijgen 5.1.1.d. Een plaats, een organisatie, een datum, een bedrag, een zaaknummer en een KvK- of btw-nummer worden standaard *niet* gelakt. Per passage kan de behandelaar de grond wijzigen of niet lakken, en hij kan zelf tekst toevoegen die overal in het stuk wordt gelakt. Die keuzes worden bewaard en gelden bij opnieuw lakken (een nieuwe versie) weer.
+14. **Beoordeling per stuk:** *openbaar*, *deels openbaar* (gelakte passages), *niet openbaar* (het hele stuk, met de gronden) of *reeds openbaar* (met de vindplaats). Een stuk met een nieuwere versie dan de beoordeelde is *verouderd* en moet opnieuw.
+15. **Vier ogen.** Een concept bevestigt een ander dan wie het maakte. Dat kan de coördinator, de behandelaar, een beheerder of wie een taak *Anonimisering bevestigen* heeft. Een concept maken kunnen de coördinator, de behandelaar, een beheerder en wie in de behandeling een open taak heeft. Is alles bevestigd, dan worden de taken om te bevestigen vanzelf afgerond.
+16. **PDF.** Een PDF wordt gelezen via zijn html-weergave: de tekst die pdf.js eruit haalde toen het stuk werd vastgelegd. De gelakte versie is een nieuwe PDF/A uit de gelakte html, dus de gelakte tekst zit er echt niet meer in, ook niet onder een zwart vlak. De opmaak van de oorspronkelijke PDF gaat daarbij verloren. Lakken in de PDF zelf (zwarte vlakken op de pagina, de tekstlaag eronder verwijderd) is een latere stap.
+17. **De inventarislijst** volgt uit het dossier en de beoordelingen: nummer, titel, datum, beoordeling, gronden en toelichting, op datum. Hij is te bekijken (html, af te drukken), te downloaden als CSV (puntkomma, voor Excel) en *in het dossier vast te leggen* als stuk. In dat laatste geval wordt de lijst zelf beoordeeld als *openbaar*, want hij gaat mee met het besluit. Onderaan staan de toegepaste gronden met hun omschrijving uit de wet.
+
+### Wat er gebeurt
+
+In de module *Workflow*, bij een Woo-verzoek, staat het blok **Stukken**. Daarin staan alle zakelijke stukken in het dossier, ook die in mappen daarin, met de stand van elk stuk.
+
+- **Metadata aanvullen (n):** de verplichte velden die bij stukken leeg zijn, één keer invullen. Het veld komt bij elk stuk waar het leeg is; wat al is ingevuld, blijft.
+- **Alles lakken (n):** voor elk stuk zonder (actuele) beoordeling leest de assistent de html, herkent de persoonsgegevens, lakt ze met de voorgestelde grond en legt de gelakte weergave en een concept vast. Een fout bij één stuk stopt de rest niet.
+- **Per stuk:**
+  - de herkende passages met *lakken* en *grond*;
+  - *iets lakken wat de assistent miste*;
+  - de beoordeling en een toelichting;
+  - het *voorbeeld* van de gelakte versie, of na bevestigen de opgeslagen gelakte versie;
+  - *Bevestigen*, alleen voor een ander dan wie beoordeelde.
+- **Bevestigen (n):** alle concepten van anderen in één keer.
+- **Inventarislijst:** bekijken, als CSV, of in het dossier vastleggen.
+
+In het beheerportaal toont *Woo-verzoeken* per verzoek de stukken met hun beoordeling, de gronden en wie beoordeelde of bevestigde.
+
+### Platform
+
+- Migratie 017: tabel `woo_stukken` (per behandeling en stuk) met de beoordeling, passages, keuzes, toevoegingen, gronden, wie beoordeelde en wie bevestigde.
+- Routes:
+  - `GET /procedures/:id/stukken`;
+  - `PUT /procedures/:id/stukken/:object` (concept);
+  - `POST …/bevestigen`;
+  - `GET /procedures/:id/inventaris?formaat=csv|html`.
+- De diensten accepteren per treffer een eigen label (de plaatshouder met de grond).
 
 ## Fase 3: zoeken en toevoegen
 
@@ -58,9 +89,24 @@ De module *Workflow* staat in de editors, in de verkenner en in de Nextcloud-app
 
 ## Stand (2 december 2026)
 
-Fase 1 is gebouwd en getest: oa-contract 0.17.0, opendop-mini 0.23.0 (migratie 016), oa-kern 0.17.0, oa-paneel 0.26.0, oa-adapters 0.36.0 (Nextcloud-app 0.1.1), oa-integratielaag 0.19.0 en oa-beheer 0.23.0 (migratie 011). Het platform heeft 92 tests, het portaal 75 en het contract 35. De hele weg is in de browser doorlopen via de Nextcloud-app: behandeling starten op een stuk in een Woo-dossier, een taak aan een werkgroep, die oppakken, en verdagen. De beslistermijn kwam daarbij goed uit: ontvangen 2 december 2026, verdaagd, uiterlijk 13 januari 2027.
+**Fase 1** (behandeling, taken en termijnen) is gebouwd en getest. Versies: oa-contract 0.17.0, opendop-mini 0.23.0 (migratie 016), oa-kern 0.17.0, oa-paneel 0.26.0, oa-adapters 0.36.0 (Nextcloud-app 0.1.1), oa-integratielaag 0.19.0 en oa-beheer 0.23.0 (migratie 011).
+
+**Fase 2** (metadata en lakken in batch, gronden per passage, vier ogen, inventarislijst) is gebouwd en getest. Versies: oa-contract 0.18.0, oa-services 0.8.0, opendop-mini 0.24.0 (migratie 017), oa-kern 0.18.0, oa-paneel 0.27.0, oa-adapters 0.37.0, oa-integratielaag 0.20.0 en oa-beheer 0.24.0. Aantallen tests: platform 98, portaal 75, contract 38, kern 29, diensten 27.
+
+In de browser is de hele weg doorlopen via de Nextcloud-app, met een dossier van acht stukken waaronder een PDF:
+- metadata van zeven stukken in één keer aangevuld;
+- alles gelakt als concept;
+- een brief nagekeken: drie passages niet gelakt, één grond gewijzigd, e-mail en telefoon toegevoegd;
+- het voorbeeld bekeken;
+- geen knop Bevestigen voor de eigen concepten (vier ogen);
+- bevestigd door een ander;
+- de inventarislijst bekeken en in het dossier vastgelegd.
+
+Lokaal stond er voor de herkenning een eenvoudige vervanger van OpenAnonymiser in; op de servers draait het echte model.
 
 Open:
 - koppeling met het zaaksysteem (de verzoeker, het besluit terug), op het kenmerk;
 - meldingen bij een naderende termijn (mail of melding in Nextcloud);
-- fase 2 en 3.
+- lakken in de PDF zelf, met behoud van de opmaak;
+- openbaarmaken: de bevestigde gelakte versies en de inventarislijst als pakket voor het besluit en voor de publicatie (bijvoorbeeld op open.overheid.nl);
+- fase 3.

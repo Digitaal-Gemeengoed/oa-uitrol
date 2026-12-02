@@ -1,5 +1,16 @@
 # Wijzigingen
 
+## 0.53.0 — 2026-12-02
+
+- **Woo-dossiers, fase 2: metadata en lakken in batch** (ontwerp: `docs/ontwerp/woo.md`). In de module *Workflow* bij een Woo-verzoek:
+  - de metadata van alle stukken in één keer aanvullen;
+  - alles lakken als concept, met per passage de plaatshouder en de weigeringsgrond (zoals "[PERSOON 1 · 5.1.2.e]"), ook voor PDF;
+  - per stuk nakijken en bijstellen;
+  - bevestigen door een ander (vier ogen);
+  - de inventarislijst bekijken, als CSV, of in het dossier vastleggen.
+  Het stuk zelf blijft ongemoeid: openbaar wordt de gelakte weergave met haar PDF/A. Werkplaats: oa-contract 0.18.0, oa-services 0.8.0, opendop-mini 0.24.0, oa-kern 0.18.0, oa-paneel 0.27.0, oa-adapters 0.37.0, oa-integratielaag 0.20.0; oa-beheer 0.24.0.
+- Bijwerken: eerst VPS 2 (platform met migratie 017, diensten), dan VPS 1 (integratielaag, beheerportaal).
+
 ## 0.52.0 — 2026-12-02
 
 - **Woo-dossiers, fase 1: behandeling, taken en termijnen** (ontwerp: `docs/ontwerp/woo.md`). In de assistent, module *Workflow*: een Woo-verzoek behandelen in een Woo-dossier, met de beslistermijn (vier weken, verdagen, opschorten, werkdagen), stappen en taken voor medewerkers en werkgroepen. In het beheerportaal het nieuwe onderdeel *Woo-verzoeken* om de termijnen te bewaken en werkgroepen te beheren. Werkplaats: oa-contract 0.17.0, opendop-mini 0.23.0, oa-services 0.7.4, oa-kern 0.17.0, oa-paneel 0.26.0, oa-adapters 0.36.0 (Nextcloud-app 0.1.1), oa-integratielaag 0.19.0; oa-beheer 0.23.0.
