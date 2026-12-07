@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.55.2 — 2026-12-07
+
+- Werkplaats: oa-adapters 0.38.1 (Nextcloud-app 0.1.3: op het tabblad Assistent het voorbeeld óf de assistent, met een knop om te wisselen). `bijwerken.sh` op VPS 1 draait daarna zelf `occ upgrade`.
+
 ## 0.55.1 — 2026-12-02
 
 - Nextcloud op VPS 1: de app Office Assistent komt al uit de broncode (een bind mount), zodat elke `bijwerken.sh` de nieuwe code meteen in Nextcloud zet.
