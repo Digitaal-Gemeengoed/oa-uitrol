@@ -3,7 +3,7 @@
 ## 0.56.0 — 2026-12-07
 
 - Werkplaats: oa-adapters 0.39.0. De verkenner (0.10.0) werkt nu ook in **Nautilus** (GNOME, Ubuntu) en **Dolphin** (KDE Plasma), naast Nemo.
-- Pagina Office-programma's: de kaart Verkenner beschrijft Nemo, Nautilus en Dolphin, en wat in elk wel en niet kan.
+- Pagina Office-programma's: de kaart Verkenner beschrijft Nemo, Nautilus en Dolphin, en wat in elk wel en niet kan. De kaart Nextcloud noemt Workflow en Zoeken, en de wissel tussen voorbeeld en assistent (app 0.1.3).
 - Ontwerp verkenner: de afweging per verkenner (besloten 7 december 2026).
 
 ## 0.55.2 — 2026-12-07
