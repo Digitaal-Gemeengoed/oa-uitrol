@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.56.1 — 2026-12-07
+
+- Werkplaats: oa-kern 0.19.1. Anonimiseren geeft dezelfde persoon of hetzelfde gegeven in een andere schrijfwijze één plaatshouder ("Thomas de Vries", "de heer De Vries" en "T. de Vries" worden [PERSOON 1]; zo ook telefoon, IBAN, e-mail, datums en adressen). Na bijwerken op VPS 1.
+
 ## 0.56.0 — 2026-12-07
 
 - Werkplaats: oa-adapters 0.39.0. De verkenner (0.10.0) werkt nu ook in **Nautilus** (GNOME, Ubuntu) en **Dolphin** (KDE Plasma), naast Nemo.
