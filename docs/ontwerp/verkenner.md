@@ -70,6 +70,21 @@ gvfs meldt een geweigerde upload niet aan het programma (schrijven en sluiten lu
 
 In Nemo draait de koppeling met de bestanden in een eigen hulpproces (`oa_verkenner/hulp.py`): Nemo geeft Python-threads in een uitbreiding maar af en toe de beurt, en een trage netwerkschijf mag Nemo niet ophouden.
 
+## Nautilus en Dolphin (besloten 7 december 2026)
+
+Nemo is de verkenner van Cinnamon (Linux Mint). GNOME en Ubuntu hebben Nautilus (Bestanden), KDE Plasma heeft Dolphin. De brug, het lezen en schrijven van bestanden en het assistentvenster (`oa-verkenner`) hangen niet aan Nemo; alleen de uitbreiding zelf. Wat de uitbreidingen tonen (kolommen, emblemen, menu, eigenschappen) staat in `oa_verkenner/weergave.py`, gedeeld door Nemo en Nautilus.
+
+| | Nemo | Nautilus (43 en later) | Dolphin |
+|---|---|---|---|
+| Menu Office Assistent | ja | ja (nautilus-python 4) | ja (servicemenu, `~/.local/share/kio/servicemenus/`, uitvoerbaar) |
+| Kolommen | ja | ja | nee: Dolphin kent geen eigen kolommen |
+| Emblemen | ja (+ tekentjes achter de naam) | ja | later: vraagt een C++-plugin (KOverlayIconPlugin) per distributie |
+| Eigenschappen | tabblad | blok *Office Assistent* (alleen tekst) | nee |
+| Balk boven de lijst, paneel in het venster | ja | nee: geen toegang tot het venster sinds GTK 4 | nee: geen API voor een eigen paneel |
+| Paneel | in Nemo, volgt de selectie | eigen venster, via het menu | eigen venster, via het menu |
+
+*Toon in de verkenner* kiest de verkenner van het bureaublad (`XDG_CURRENT_DESKTOP`; `OA_VERKENNER` gaat voor) en opent die met het bestand geselecteerd. `installeer.sh` installeert voor elke verkenner die er staat; `OA_VERKENNERS="nautilus dolphin"` beperkt dat. Dolphin toont de acties van een servicemenu op alfabet, niet in de volgorde van het bestand.
+
 ## Fase B: de WebDAV-ingang van het platform
 
 Het platform kent objecten met versies, metadata en classificatie, maar geen namen en mappen. Een WebDAV-ingang maakt daar een bestandssysteem van, per gemeente en per persoon:
