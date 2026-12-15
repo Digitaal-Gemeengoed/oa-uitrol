@@ -108,6 +108,8 @@ services:
       <<: *platform-omgeving
       DATABASE_URL: postgresql://oa_app:${PG_APP_WACHTWOORD}@postgres:5432/oa
       PLATFORM_DIENSTSLEUTEL: ${PLATFORM_DIENSTSLEUTEL:?}
+      # Grootste bestand dat je kunt vastleggen (bytes; standaard 25 MB). Zelfde waarde als op VPS 1.
+      MAX_INHOUD_BYTES: ${MAX_INHOUD_BYTES:-26214400}
     ports:
       # Alleen op het private adres van deze VPS.
       - "${PRIVAAT_ADRES:?}:4100:4100"

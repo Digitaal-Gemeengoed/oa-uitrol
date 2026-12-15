@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.56.2 — 2026-12-15
+
+- Werkplaats: integratielaag 0.21.1 en platform 0.26.1. Een te groot bestand gaf in het paneel "kan de server nu niet bereiken"; nu een melding met de grootte en de grens.
+- `MAX_INHOUD_BYTES` (grootste bestand om vast te leggen, standaard 25 MB) is in te stellen in `.env`, op VPS 1 en VPS 2 gelijk; zie `voorbeeld.env`.
+
 ## 0.56.1 — 2026-12-07
 
 - Werkplaats: oa-kern 0.19.1. Anonimiseren geeft dezelfde persoon of hetzelfde gegeven in een andere schrijfwijze één plaatshouder ("Thomas de Vries", "de heer De Vries" en "T. de Vries" worden [PERSOON 1]; zo ook telefoon, IBAN, e-mail, datums en adressen). Na bijwerken op VPS 1.

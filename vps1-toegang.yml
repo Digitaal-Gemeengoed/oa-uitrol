@@ -73,6 +73,8 @@ services:
       PLATFORM_URL: ${PLATFORM_INTERN:?}
       PLATFORM_DIENSTSLEUTEL: ${PLATFORM_DIENSTSLEUTEL:?}
       DIENSTEN_URL: ${DIENSTEN_INTERN:?}
+      # Grootste bestand dat je kunt vastleggen (bytes; standaard 25 MB). Zelfde waarde als op VPS 2.
+      MAX_INHOUD_BYTES: ${MAX_INHOUD_BYTES:-26214400}
       DIENSTEN_DIENSTSLEUTEL: ${DIENSTEN_DIENSTSLEUTEL:?}
       # Collabora Online: leeg = uit.
       COLLABORA_INTERN: ${COLLABORA_INTERN:-}
