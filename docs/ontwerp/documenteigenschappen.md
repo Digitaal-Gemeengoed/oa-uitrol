@@ -34,6 +34,7 @@ Bij het openen van het paneel leest de assistent de documenteigenschappen en ste
 - **auteur**: de naam van de ingelogde medewerker; anders de eigenschap *Auteur*.
 - **trefwoorden** en **omschrijving**: de gelijknamige eigenschappen (voor de omschrijving anders het *Onderwerp*).
 - **taal**: de eigenschap *Taal* ("nl-NL" wordt "nl"; bij RGBZ "dut"), als het model die taal kent.
+- **alle andere velden** (besloten 15 december 2026): een eigen eigenschap met het label of de naam van het veld, ongeacht hoofdletters, leestekens en wat tussen haakjes staat ("Informatiecategorie (Woo)" = "informatiecategorie"). Zo komen ook waarden terug die de assistent eerder in het bestand zette, of die een ander systeem meegaf. Bij een keuzeveld alleen een waarde uit de lijst; bij een datum alleen een datum. De informatiecategorie en de status ook uit de standaardeigenschappen *Categorie* en *Status*. De eigenschappen van de assistent zelf (*Identificatie*, *Organisatie*, *Versie*, *Metadatamodel*, `oa-afdruk`) tellen niet mee.
 
 Het platform leidt: de assistent stelt voor, de medewerker beslist.
 
@@ -53,6 +54,29 @@ Na het vastleggen schrijft de assistent de metadata in de documenteigenschappen,
 
 Alle andere velden gaan als eigen eigenschap mee, onder hun label (bijvoorbeeld *Vertrouwelijkheid*, *Zaak*). Eigenschappen die met `oa-` beginnen zijn van de assistent zelf en tellen niet mee.
 
+## Pdf (besloten 15 december 2026)
+
+Een pdf krijgt dezelfde gegevens als een kantoorbestand, als incrementele update: alles komt achter het bestand, de bestaande bytes blijven gelijk.
+
+| Wat | Waar in de pdf |
+|---|---|
+| titel, omschrijving (onderwerp), auteur, trefwoorden | het Info-woordenboek (*Title*, *Subject*, *Author*, *Keywords*) én de XMP-metadata (dc:title, dc:description, dc:creator, pdf:Keywords), zodat ze overeenkomen (PDF/A) |
+| taal | /Lang in de catalogus (en dc:language) |
+| status, categorie en alle andere velden | eigen velden in het Info-woordenboek, onder hun label (*Eigenschappen > Aangepast* in Acrobat) |
+| de afdruk | /OaAfdruk in het Info-woordenboek |
+
+Teksten staan als UTF-16BE (met BOM): elke lezer kan dat. Versleutelde pdf's krijgen niets in het bestand; de afdruk staat dan naast het bestand (attribuut of metadata van de samenwerkomgeving). Dezelfde regels in de verkenner (`oa_verkenner/pdf.py`) en in Nextcloud (`samenwerk/pdfbestand.ts`), met dezelfde testbestanden.
+
+## Digitale handtekeningen (besloten 15 december 2026)
+
+Voordat de assistent iets in een bestand schrijft, kijkt hij of het digitaal is ondertekend. Zo ja, dan vraagt hij de medewerker één keer wat er moet gebeuren (de keuze blijft bewaard per bestand):
+
+- **Word, Excel, PowerPoint en OpenDocument.** De handtekening dekt ook de eigenschappen: na het schrijven is ze niet meer geldig. Keuzes: *Handtekening verwijderen en toevoegen* of *Niets in het bestand zetten*. Verwijderen haalt `_xmlsignatures/` (met de relatie en de inhoudstypen) of `META-INF/documentsignatures.xml` (met de regel in het manifest) weg.
+- **Pdf.** De gegevens komen achter de ondertekende versie. Getoetst met pyHanko: Info-velden, XMP en de afdruk gelden als de lichtste soort wijziging (*LTA updates*); de handtekening blijft intact en geldig, ook bij een certificering die geen wijzigingen toestaat. De taal (/Lang) wijzigt de catalogus; pyHanko keurt dat af, dus bij een ondertekende pdf zet de assistent de taal niet. Keuzes: *Toevoegen, handtekening laten staan*, *Handtekening verwijderen* of *Niets in het bestand zetten*. Adobe Acrobat kan een toevoeging na ondertekening wel als wijziging melden; dat staat in de vraag. Verwijderen gebeurt ook incrementeel: de handtekeningvelden verliezen hun waarde en zichtbare stempel, de catalogus verliest /Perms en het formulier /SigFlags. De ondertekende versie staat nog in het bestand (zo werkt een incrementele pdf), maar geen lezer toont nog een handtekening.
+- **Niets in het bestand zetten**: de afdruk staat dan alleen naast het bestand (uitgebreid attribuut, of metadata van de samenwerkomgeving) en de metadata alleen in het platform.
+
+Na het verwijderen meldt de assistent dat de medewerker het document opnieuw kan ondertekenen (waarmerken), zodra die functie er is.
+
 ## Anonimiseren
 
 Bij het bevestigen van een anonimisering in het document vervangt de assistent ook in de documenteigenschappen elke gevonden waarde door de plaatshouder (de langste waarden eerst). De eigenschap *Auteur* wordt de naam van de organisatie ("Gemeente Haarlem"), zodat de geanonimiseerde versie geen naam van een medewerker meer bevat.
@@ -67,9 +91,12 @@ Bij het bevestigen van een anonimisering in het document vervangt de assistent o
 | LibreOffice | ja | ja | *Categorie* en *Status* bestaan niet als standaardeigenschap: eigen eigenschap. *Taal* als Locale. |
 | Collabora (WOPI) | nee | nee | De assistent valt zichtbaar terug: de bevinding vraagt om handmatig invullen. |
 | Demo-tekstverwerker | ja | ja | Knop *Titel* in de werkbalk. |
+| Verkenner en Nextcloud | ja | ja | Kantoorbestanden en pdf, in het bestand zelf; eerst de vraag bij een digitale handtekening. |
 
 ## Open punten
 
 - **Publicatie via DiWoo.** De koppeling moet nog worden uitgewerkt. Het voorstel aan het platform is: metadata in de documenteigenschappen, PDF/A-2 als formaat en een koppeling met het publicatiedepot van de gemeente op basis van S3.
-- **PDF/A-2.** Bij omzetten naar PDF/A moeten de documenteigenschappen in de XMP-metadata terechtkomen (dc:title, dc:creator, dc:language). Dat vraagt een controle per werkomgeving.
+- **PDF/A-2.** Bij omzetten naar PDF/A moeten de documenteigenschappen in de XMP-metadata terechtkomen (dc:title, dc:creator, dc:language). Voor pdf's die de assistent bijwerkt gebeurt dat nu (Info en XMP gelijk); bij het omzetten zelf vraagt het nog een controle per werkomgeving.
+- **Waarmerken.** Een document opnieuw ondertekenen na het verwijderen van een handtekening (of na vastleggen) bestaat nog niet.
+- **Handtekeningen in de editors.** Word en LibreOffice melden zelf dat een handtekening vervalt als je een ondertekend document wijzigt; de assistent vraagt daar niets extra.
 - **Gebruikersgegevens uit Keycloak.** Afdeling en rubricering zijn nog niet aangesloten. Ze vragen een mapper in Keycloak per identiteitsvoorziening.

@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.57.0 — 2026-12-15
+
+- Werkplaats: oa-adapters 0.40.0 en oa-kern 0.19.2. Pdf's krijgen de metadata in het bestand (Info en XMP), en bij een digitaal ondertekend bestand vraagt de assistent eerst wat er moet gebeuren. Bestaande eigen documenteigenschappen worden voorstellen bij Metadateren.
+- Ontwerp documenteigenschappen: pdf en digitale handtekeningen (besloten 15 december 2026). Office-pagina bijgewerkt.
+- De verkenner op de computer opnieuw installeren (0.11.0) voor pdf-eigenschappen en de handtekeningen; zonder dat werkt hij zoals hij werkte.
+
 ## 0.56.2 — 2026-12-15
 
 - Werkplaats: integratielaag 0.21.1 en platform 0.26.1. Een te groot bestand gaf in het paneel "kan de server nu niet bereiken"; nu een melding met de grootte en de grens.
