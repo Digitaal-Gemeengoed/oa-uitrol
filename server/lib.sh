@@ -704,6 +704,13 @@ keycloak_herstel() {
     -s quickLoginCheckMilliSeconds=1000 -s minimumQuickLoginWaitSeconds=60 >/dev/null \
     && ok "Bescherming tegen raden van wachtwoorden en codes staat aan"
 
+  # Het e-mailadres is de gebruikersnaam: inloggen en "Wachtwoord vergeten" met het
+  # e-mailadres, en Keycloak houdt de gebruikersnaam gelijk aan het e-mailadres. Het
+  # portaal en keycloak-beheer.sh maken gebruikers al zo aan; dit legt het vast.
+  kch update "realms/$R" -s registrationEmailAsUsername=true -s loginWithEmailAllowed=true -s duplicateEmailsAllowed=false >/dev/null \
+    && ok "Het e-mailadres is de gebruikersnaam (inloggen en wachtwoord vergeten met het e-mailadres)" \
+    || waarschuw "E-mail als gebruikersnaam zetten lukte niet: zet in Keycloak bij Realm settings → Login 'Email as username' aan."
+
   # E-mailadres en gebruikersnaam: alleen de beheerder wijzigt ze.
   if kch get users/profile -r $R 2>/dev/null \
       | jq '.attributes |= map(if (.name == "email" or .name == "username") then .permissions.edit = ["admin"] else . end)' \

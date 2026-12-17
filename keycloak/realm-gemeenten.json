@@ -4,7 +4,9 @@
   "loginTheme": "oa",
   "enabled": true,
   "sslRequired": "external",
+  "registrationEmailAsUsername": true,
   "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
   "internationalizationEnabled": true,
   "supportedLocales": [
     "nl",

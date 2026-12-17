@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.60.0 — 2026-12-17
+
+- Keycloak (VPS 3): het e-mailadres is de gebruikersnaam (*Email as username*), en een e-mailadres kan maar bij één gebruiker horen. Het inlogscherm en *Wachtwoord vergeten* vragen dan om het e-mailadres. Het beheerportaal en `keycloak-beheer.sh` maakten gebruikers al met het e-mailadres als gebruikersnaam; dit legt het vast in de realm, zodat een andere naam (zoals de naam van een portaalaccount) niet meer als gebruikersnaam kan worden gebruikt. Gaat in bij `bijwerken.sh` op VPS 3; ook in `keycloak/realm-gemeenten.json` voor een nieuwe installatie.
+
 ## 0.59.0 — 2026-12-17
 
 - Werkplaats: oa-adapters 0.41.0 en oa-paneel 0.29.0 (samen bewerken in het paneel: deelnemersbalk en module Samenwerken, voor LibreOffice Writer en Collabora); `package-lock.json` met `yjs`, `y-protocols` en `lib0`.
