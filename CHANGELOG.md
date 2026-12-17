@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.62.0 — 2026-12-17
+
+- Werkplaats: oa-adapters 0.43.0 en oa-paneel 0.30.0 (samen bewerken: kaart met de cursors van anderen, opmaakprofielen overnemen). Op de werkplekken de LibreOffice-extensie 0.22.0; Collabora krijgt de nieuwe `kit-rtc.js` met het pakket.
+
 ## 0.61.0 — 2026-12-17
 
 - Werkplaats: oa-adapters 0.42.0 (samen bewerken met opmaak in de tekst en alineastijlen). Op de werkplekken de LibreOffice-extensie 0.21.0; Collabora krijgt de nieuwe `kit-rtc.js` met het pakket (herstart Collabora als de extensie het oude pakket blijft tonen).
