@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.59.0 — 2026-12-17
+
+- Werkplaats: oa-adapters 0.41.0 en oa-paneel 0.29.0 (samen bewerken in het paneel: deelnemersbalk en module Samenwerken, voor LibreOffice Writer en Collabora); `package-lock.json` met `yjs`, `y-protocols` en `lib0`.
+- Op de werkplekken: de LibreOffice-extensie 0.20.0 (nieuwe `.oxt` van de startpagina). Collabora krijgt `kit-rtc.js` vanzelf met het pakket (volume); herstart Collabora na `bijwerken.sh` als de extensie het oude pakket blijft tonen.
+
 ## 0.58.0 — 2026-12-17
 
 - Samen bewerken (RTC 0.1, proof of concept), optioneel:

@@ -120,6 +120,8 @@ Aanzetten, in deze volgorde:
 2. VPS 1: die regel (`samenwerken-aan.sh <sleutel>`), dan `bijwerken.sh`.
 3. Controle: `https://oa.<domein>/samenwerken/gezond`.
 
+Gebruiken (vanaf 0.59.0): in LibreOffice Writer (extensie 0.20.0) en in Collabora (*Extensies → Office Assistent*) staat in het paneel de module **Samenwerken**, zodra het stuk in het register staat. Opent een collega hetzelfde stuk, dan vraagt de deelnemersbalk bovenin of je samen wilt bewerken. Word volgt.
+
 Ontwerp: *Office Assistent — samen bewerken over editors heen* (`docs/ontwerp`).
 
 ## S3-opslag: SILO
