@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.64.0 — 2026-12-17
+
+- Werkplaats: oa-adapters 0.45.0 (samen bewerken in Word, desktop en web; nog niet getoetst in een echte Word).
+
 ## 0.63.0 — 2026-12-17
 
 - Werkplaats: oa-adapters 0.44.0 (samen bewerken: snellere adapters). Op de werkplekken de LibreOffice-extensie 0.23.0; Collabora krijgt de nieuwe `kit-rtc.js` met het pakket.
