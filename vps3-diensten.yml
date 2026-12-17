@@ -49,6 +49,39 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
 
+  # Samenwerkdienst (oa-samenwerken, RTC 0.1): samen bewerken over editors heen.
+  # Aan met het profiel "samenwerken" (server/samenwerken-aan.sh). Alleen voor
+  # Caddy op VPS 1 (/samenwerken op oa.<domein>); toegang met een kaartje van
+  # de integratielaag (SAMENWERKEN_SLEUTEL, op VPS 1 en VPS 3 gelijk).
+  samenwerken:
+    profiles: [samenwerken]
+    build: { context: ./bron/oa-samenwerken }
+    image: oa/samenwerken:${SAMENWERKEN_VERSIE:-0.1.0}
+    restart: unless-stopped
+    environment:
+      SAMENWERKEN_SLEUTEL: ${SAMENWERKEN_SLEUTEL:-}
+      SW_VERSLEUTELSLEUTEL: ${SW_VERSLEUTELSLEUTEL:-}
+      SW_DATABASE_URL: postgres://samenwerken:${SW_DB_WACHTWOORD:-}@samenwerken-db:5432/samenwerken
+      SW_LOGBOEK_DAGEN: ${SW_LOGBOEK_DAGEN:-14}
+    ports:
+      - "${PRIVAAT_ADRES:?}:4300:4300"
+    depends_on: [samenwerken-db]
+    mem_limit: 512m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  samenwerken-db:
+    profiles: [samenwerken]
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: samenwerken
+      POSTGRES_PASSWORD: ${SW_DB_WACHTWOORD:-}
+      POSTGRES_DB: samenwerken
+    volumes:
+      - swdata:/var/lib/postgresql/data
+
   keycloak-db:
     image: postgres:16
     restart: unless-stopped
@@ -118,4 +151,5 @@ services:
 
 volumes:
   kcdata:
+  swdata:
   baodata:

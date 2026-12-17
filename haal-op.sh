@@ -34,6 +34,20 @@ for REPO in oa-contract opendop-mini oa-services oa-kern oa-paneel oa-adapters o
   echo "✓ $REPO"
 done
 
+# Samenwerkdienst (RTC 0.1). Optioneel: bestaat de repository (nog) niet of is
+# hij niet bereikbaar, dan gaat de rest gewoon door; de dienst staat dan uit.
+if [ -d "$BRON/oa-samenwerken/.git" ]; then
+  if probeer git -C "$BRON/oa-samenwerken" fetch --quiet origin "$TAK"; then
+    git -C "$BRON/oa-samenwerken" checkout --quiet "$TAK"
+    git -C "$BRON/oa-samenwerken" merge --quiet --ff-only "origin/$TAK"
+    echo "✓ oa-samenwerken"
+  fi
+elif git clone --quiet --branch "$TAK" "https://github.com/$ACCOUNT/oa-samenwerken.git" "$BRON/oa-samenwerken" 2>/dev/null; then
+  echo "✓ oa-samenwerken"
+else
+  echo "– oa-samenwerken niet gevonden; samen bewerken blijft uit"
+fi
+
 # OpenAnonymiser (Conduction, EUPL-1.2): herkenning van persoonsgegevens voor
 # de module Anonimiseren. Op een vaste versie: een nieuwe versie kies je hier
 # bewust, nadat je hem hebt bekeken. We bouwen het image zelf uit de broncode.

@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.58.0 — 2026-12-17
+
+- Samen bewerken (RTC 0.1, proof of concept), optioneel:
+  - VPS 3: de samenwerkdienst (`oa-samenwerken`) met een eigen PostgreSQL, profiel `samenwerken`; poort 4300 alleen voor VPS 1 (`docker-filter.sh`).
+  - VPS 1: Caddy stuurt `oa.<domein>/samenwerken/*` door naar VPS 3 (WebSocket en SSE, zonder buffer); de integratielaag krijgt `SAMENWERKEN_SLEUTEL` voor de kaartjes.
+  - `server/samenwerken-aan.sh`: sleutels maken op VPS 3 en de regel voor VPS 1 tonen.
+  - `haal-op.sh` haalt `oa-samenwerken` op als de repository bestaat; anders blijft samen bewerken uit.
+
 ## 0.57.0 — 2026-12-15
 
 - Werkplaats: oa-adapters 0.40.0 en oa-kern 0.19.2. Pdf's krijgen de metadata in het bestand (Info en XMP), en bij een digitaal ondertekend bestand vraagt de assistent eerst wat er moet gebeuren. Bestaande eigen documenteigenschappen worden voorstellen bij Metadateren.

@@ -9,6 +9,7 @@
 #   toegang  (10.66.0.1): niets van binnenuit; 80/443 zijn publiek
 #   platform (10.66.0.2): 4100 (platform)  ← toegang
 #   diensten (10.66.0.3): 4200 (services)  ← toegang
+#                         4300 (samenwerken) ← toegang
 #                         8080 (Keycloak)  ← toegang
 #                         8200 (OpenBao)   ← platform
 #   gemeenschap (VPS 4):  geen WireGuard; alleen 80/443 zijn publiek en
@@ -23,7 +24,7 @@ NET=10.66.0
 case "$ROL" in
   toegang)  EIGEN=$NET.1; TOEGESTAAN=() ;;
   platform) EIGEN=$NET.2; TOEGESTAAN=("$NET.1 4100") ;;
-  diensten) EIGEN=$NET.3; TOEGESTAAN=("$NET.1 4200" "$NET.1 8080" "$NET.2 8200") ;;
+  diensten) EIGEN=$NET.3; TOEGESTAAN=("$NET.1 4200" "$NET.1 4300" "$NET.1 8080" "$NET.2 8200") ;;
   gemeenschap)
     iptables -w -N DOCKER-USER 2>/dev/null || true
     iptables -w -F DOCKER-USER

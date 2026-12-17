@@ -110,6 +110,18 @@ Aandachtspunten:
 
 Lokaal staat versleuteling aan met sleutels op een volume; OpenBao en OpenSearch komen erbij met `--profile volledig` (zie de kop van `lokaal.yml`).
 
+## Samen bewerken (optioneel, proof of concept)
+
+De samenwerkdienst ([oa-samenwerken](https://github.com/Digitaal-Gemeengoed/oa-samenwerken), RTC 0.1) laat medewerkers samen aan één document werken, ook als de een in Word en de ander in Collabora of LibreOffice zit. Hij draait op VPS 3 (profiel `samenwerken`, met een eigen kleine PostgreSQL) en is alleen bereikbaar via Caddy op VPS 1 (`oa.<domein>/samenwerken`). Toegang gaat met een kort geldig kaartje van de integratielaag; beide delen `SAMENWERKEN_SLEUTEL`.
+
+Aanzetten, in deze volgorde:
+
+1. VPS 3: `sudo /opt/oa-uitrol/server/samenwerken-aan.sh`, dan `bijwerken.sh`. Het script toont een regel voor VPS 1.
+2. VPS 1: die regel (`samenwerken-aan.sh <sleutel>`), dan `bijwerken.sh`.
+3. Controle: `https://oa.<domein>/samenwerken/gezond`.
+
+Ontwerp: *Office Assistent — samen bewerken over editors heen* (`docs/ontwerp`).
+
 ## S3-opslag: SILO
 
 De opslag is [SILO](https://github.com/pgsty/silo), de open-source voortzetting van MinIO onder AGPLv3 (OA-ADR-006). MinIO publiceert sinds oktober 2025 geen community-images meer; AIStor is gesloten en mag niet worden meegeleverd. SILO houdt de S3-API, de `MINIO_*`-variabelen en het schijfformaat gelijk, en ondersteunt Object Lock, retention en legal hold.

@@ -49,6 +49,8 @@ services:
     environment:
       DOMEIN: ${DOMEIN:?}
       KEYCLOAK_INTERN: ${KEYCLOAK_INTERN:?}
+      # Samenwerkdienst op VPS 3 (RTC 0.1); staat hij uit, dan geeft /samenwerken 502.
+      SAMENWERKEN_INTERN: ${SAMENWERKEN_INTERN:-10.66.0.3:4300}
     volumes:
       # De hele map, niet alleen het bestand: na git pull ziet Caddy dan de
       # nieuwe Caddyfile (bijwerken.sh herlaadt hem) en de voorpagina van office.
@@ -76,6 +78,8 @@ services:
       # Grootste bestand dat je kunt vastleggen (bytes; standaard 25 MB). Zelfde waarde als op VPS 2.
       MAX_INHOUD_BYTES: ${MAX_INHOUD_BYTES:-26214400}
       DIENSTEN_DIENSTSLEUTEL: ${DIENSTEN_DIENSTSLEUTEL:?}
+      # Samen bewerken (RTC 0.1): dezelfde sleutel als op VPS 3; leeg = uit.
+      SAMENWERKEN_SLEUTEL: ${SAMENWERKEN_SLEUTEL:-}
       # Collabora Online: leeg = uit.
       COLLABORA_INTERN: ${COLLABORA_INTERN:-}
       COLLABORA_WOPI_BASIS: http://integratielaag:3000
