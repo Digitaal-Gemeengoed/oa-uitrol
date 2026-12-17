@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.65.0 — 2026-12-17
+
+- **Euro-Office** (proef) naast Collabora op VPS 1: dienst `eurooffice` (profiel `eurooffice`, de door Nextcloud ondertekende Document Server v9.3.7), bereikbaar op `office.<domein>/eurooffice/` (virtueel pad via Caddy, geen nieuw DNS-record). Aanzetten: `server/eurooffice-aan.sh` (sleutel, profiel, geheugencontrole), dan `bijwerken.sh`.
+- Nextcloud: `voor-start.sh` koppelt Euro-Office (app `eurooffice`, of de ONLYOFFICE-connector op Nextcloud 33) met de gedeelde JWT; `NEXTCLOUD_OFFICE` kiest de editor (`beide`, `eurooffice`, `collabora`).
+- De Office Assistent als plugin in Euro-Office (oa-adapters 0.46.0, `eurooffice-plugin/pakket`, gekoppeld in de container); het paneel mag in iframes van `office.` en `cloud.`.
+- Werkplaats: oa-adapters 0.46.0.
+- Ontwerp: `docs/ontwerp/eurooffice.md`. **Nog niet getoetst in een echte Euro-Office.**
+
 ## 0.64.0 — 2026-12-17
 
 - Werkplaats: oa-adapters 0.45.0 (samen bewerken in Word, desktop en web; nog niet getoetst in een echte Word).

@@ -2,11 +2,13 @@
 
 oa.{$DOMEIN} {
 	encode zstd gzip
-	# Proef: het paneel van de extensie staat in een iframe van Collabora (office.<domein>).
-	@extensie path /collabora-extensie /collabora-extensie/*
+	# Proef: het paneel van de extensie staat in een iframe van Collabora of van de
+	# plugin in Euro-Office (office.<domein>); die staan op hun beurt in Nextcloud
+	# (cloud.<domein>). frame-ancestors geldt voor elke laag, dus beide adressen.
+	@extensie path /collabora-extensie /collabora-extensie/* /eurooffice-extensie /eurooffice-extensie/*
 	header @extensie {
 		defer
-		Content-Security-Policy "frame-ancestors 'self' https://office.{$DOMEIN}"
+		Content-Security-Policy "frame-ancestors 'self' https://office.{$DOMEIN} https://cloud.{$DOMEIN}"
 	}
 	# Wie deze pagina's in een iframe mag zetten, bepaalt de integratielaag zelf
 	# (frame-ancestors): alleen zijzelf, en voor /word/ ook Word voor het web.
@@ -42,6 +44,23 @@ office.{$DOMEIN} {
 		header X-Content-Type-Options nosniff
 		header Referrer-Policy no-referrer
 		file_server
+	}
+	# Euro-Office (profiel "eurooffice", proef) onder /eurooffice/, naast Collabora.
+	# Het pad gaat mee in X-Forwarded-Host: zo maakt de Document Server zijn eigen
+	# adressen met /eurooffice ervoor (de "virtual path" van ONLYOFFICE).
+	# De plugin van de assistent niet een jaar bewaren (de server zegt "immutable").
+	@eoplugin path_regexp eoplugin ^/eurooffice(/[0-9]+\.[0-9]+\.[0-9]+[.-][A-Za-z0-9]+)?/sdkjs-plugins/office-assistent/
+	header @eoplugin {
+		defer
+		Cache-Control "no-cache"
+	}
+	redir /eurooffice /eurooffice/ 308
+	handle_path /eurooffice/* {
+		reverse_proxy eurooffice:80 {
+			header_up X-Forwarded-Host {host}/eurooffice
+			header_up X-Forwarded-Proto https
+			flush_interval -1
+		}
 	}
 	handle {
 		reverse_proxy collabora:9980

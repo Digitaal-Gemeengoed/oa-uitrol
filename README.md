@@ -124,6 +124,10 @@ Gebruiken (vanaf 0.59.0): in LibreOffice Writer (extensie 0.20.0) en in Collabor
 
 Ontwerp: *Office Assistent — samen bewerken over editors heen* (`docs/ontwerp`).
 
+### Euro-Office (proef, vanaf 0.65.0)
+
+Euro-Office (Nextcloud Office) naast Collabora, op `office.<domein>/eurooffice/`, gekoppeld aan Nextcloud op `cloud.<domein>`, met de Office Assistent als plugin (*Plugins → Office Assistent*), samen bewerken inbegrepen. Aanzetten op VPS 1: `sudo /opt/oa-uitrol/server/eurooffice-aan.sh`, dan `bijwerken.sh`. Vraagt 4 GB extra geheugen. Nog niet getoetst in een echte Euro-Office. Zie `docs/ontwerp/eurooffice.md`.
+
 ## S3-opslag: SILO
 
 De opslag is [SILO](https://github.com/pgsty/silo), de open-source voortzetting van MinIO onder AGPLv3 (OA-ADR-006). MinIO publiceert sinds oktober 2025 geen community-images meer; AIStor is gesloten en mag niet worden meegeleverd. SILO houdt de S3-API, de `MINIO_*`-variabelen en het schijfformaat gelijk, en ondersteunt Object Lock, retention en legal hold.
